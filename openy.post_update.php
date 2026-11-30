@@ -328,8 +328,9 @@ function openy_post_update_uninstall_google_analytics() {
  * the plugin module receives a serialized string instead of an array for the
  * plugin_configuration column. This blocks cron on all affected sites.
  *
- * Fix: truncate the orphaned deleted field data tables, then run
- * field_purge_batch() to clean up the remaining field definitions and storage.
+ * Fix: truncate only field_prgf_schedules_ref's deleted data tables, then run
+ * field_purge_batch() for that field alone. Other deleted fields keep their
+ * data until cron purges them normally.
  */
 function openy_post_update_purge_groupex_field_data() {
   try {
@@ -340,29 +341,43 @@ function openy_post_update_purge_groupex_field_data() {
     return 'Could not load deleted fields repository: ' . $e->getMessage();
   }
 
-  $has_orphaned_data = FALSE;
-  foreach ($definitions as $definition) {
-    if ($definition->getName() === 'field_prgf_schedules_ref') {
-      $has_orphaned_data = TRUE;
-      break;
-    }
-  }
-
-  if (!$has_orphaned_data) {
-    return 'No orphaned groupex_pro field data found.';
-  }
-
   $db = \Drupal::database();
   $schema = $db->schema();
-  $tables = $schema->findTables('field_deleted_%');
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $purged = [];
 
-  if (!empty($tables)) {
-    foreach ($tables as $table) {
-      $db->truncate($table)->execute();
+  foreach ($definitions as $definition) {
+    if ($definition->getName() !== 'field_prgf_schedules_ref') {
+      continue;
     }
+    $storage_definition = $definition->getFieldStorageDefinition();
+    $unique_id = $storage_definition->getUniqueStorageIdentifier();
+    $entity_type_id = $storage_definition->getTargetEntityTypeId();
+    $storage = $entity_type_manager->getStorage($entity_type_id);
+    if (!method_exists($storage, 'getTableMapping')) {
+      continue;
+    }
+
+    // Only empty this field's own deleted-data tables. Other deleted fields
+    // are purged by cron as usual, and their data must not be lost here.
+    $table_mapping = $storage->getTableMapping();
+    $tables = [
+      $table_mapping->getDedicatedDataTableName($storage_definition, TRUE),
+      $table_mapping->getDedicatedRevisionTableName($storage_definition, TRUE),
+    ];
+    foreach (array_unique($tables) as $table) {
+      if ($schema->tableExists($table)) {
+        $db->truncate($table)->execute();
+      }
+    }
+
+    // Purge only this field's definition and storage.
+    field_purge_batch(500, $unique_id);
+    $purged[] = $entity_type_id . '.' . $definition->getTargetBundle();
   }
 
-  field_purge_batch(500);
-
-  return 'Purged orphaned field data from removed groupex_pro modules.';
+  if (!$purged) {
+    return 'No orphaned groupex_pro field data found.';
+  }
+  return 'Purged orphaned field_prgf_schedules_ref data from: ' . implode(', ', $purged) . '.';
 }
