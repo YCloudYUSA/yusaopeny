@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
- * Checks openy_update_11006() against the Lean model of the role migration.
+ * Checks openy_update_12001() against the Lean model of the role migration.
  *
  * The fixture holds, for every role of the corpus, the answer of the model's
  * moveRole and, for whole sites, the answer of its updateHook. Both are
@@ -84,12 +84,12 @@ class RoleMigrationCorpusTest extends KernelTestBase {
   #[DataProvider('siteProvider')]
   public function testUpdateMatchesModel(array $before, array $after): void {
     $this->createRoles($before['roles']);
-    openy_update_11006();
+    openy_update_12001();
     $this->assertTrue(\Drupal::moduleHandler()->moduleExists('navigation'), 'Navigation is on after the update.');
     $this->assertSame([], $this->mismatches($after['roles']), 'Roles that differ from the model.');
 
     $first_run = $this->roleSnapshot();
-    openy_update_11006();
+    openy_update_12001();
     $this->assertSame($first_run, $this->roleSnapshot(), 'The second run changes nothing.');
   }
 

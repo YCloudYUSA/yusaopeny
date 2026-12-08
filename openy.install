@@ -1310,7 +1310,7 @@ function _openy_text_with_summary_storage_exists(): bool {
  * toolbar strips its permission from every role, so the holders are moved
  * here, before that.
  */
-function openy_update_11006(): string {
+function openy_update_12001(): string {
   if (!\Drupal::moduleHandler()->moduleExists('navigation')) {
     \Drupal::service('module_installer')->install(['navigation']);
   }
