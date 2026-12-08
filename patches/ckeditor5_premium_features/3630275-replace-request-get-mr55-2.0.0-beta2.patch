@@ -1,0 +1,14 @@
+diff --git a/src/Controller/InstallerController.php b/src/Controller/InstallerController.php
+--- a/src/Controller/InstallerController.php
++++ b/src/Controller/InstallerController.php
+@@ -89,8 +89,8 @@ final class InstallerController extends ControllerBase {
+   }
+ 
+   private function requireStage(Request $request): JsonResponse {
+-    $stageId = $request->get('stage_id');
+-    $package = $request->get('package');
++    $stageId = $request->query->get('stage_id');
++    $package = $request->query->get('package');
+     if (!$this->isAllowedPackage($package)) {
+       return $this->failedResponse('Package is not allowed.');
+     }

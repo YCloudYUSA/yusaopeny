@@ -257,7 +257,7 @@
         "Issue #3629651: Drupal 12 compatibility (MR !50)": "https://git.drupalcode.org/project/ckeditor5_plugin_pack/-/merge_requests/50.diff"
       },
       "drupal/ckeditor5_premium_features": {
-        "Issue #3630275: Replace Request::get(), template_preprocess_textarea() and _ckeditor5_theme_css() (merge request 55, 2.0.x)": "patches/ckeditor5_premium_features/3630275-replace-request-get-mr55-2.0.0-beta1.patch",
+        "Issue #3630275: Replace Request::get() in the installer controller (merge request 55, 2.0.x, what 2.0.0-beta2 still lacks)": "patches/ckeditor5_premium_features/3630275-replace-request-get-mr55-2.0.0-beta2.patch",
         "Issue #3629652: Drupal 12 compatibility (MR !51)": "https://git.drupalcode.org/project/ckeditor5_premium_features/-/merge_requests/51.diff"
       },
       "drupal/ctools": {
