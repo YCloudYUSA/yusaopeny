@@ -5,6 +5,8 @@
  * Install and uninstall functions for the Website Services installation profile.
  */
 
+use Drupal\user\Entity\Role;
+
 /**
  * Implements hook_install().
  *
@@ -19,19 +21,16 @@ function openy_install() {
   $config_factory
     ->getEditable('system.theme')
     ->set('admin', 'claro')
-    ->save(TRUE);
+    ->save();
 
   // Enable the admin theme.
   $config_factory
     ->getEditable('node.settings')
     ->set('use_admin_theme', TRUE)
-    ->save(TRUE);
+    ->save();
 
   // Enable openy_upgrade_tool.
   $module_installer->install(['openy_upgrade_tool'], TRUE);
-
-  // Enable jquery_ui_tooltip for Installation Wizard.
-  $module_installer->install(['jquery_ui_tooltip'], TRUE);
 
   // Enable openy_user after all modules are installed.
   $module_installer->install(['openy_user'], TRUE);
@@ -45,9 +44,6 @@ function openy_update_dependencies() {
     8054 => [
       'block_content' => 8600,
       'system' => 8501,
-    ],
-    8048 => [
-      'media_entity' => 8201,
     ],
     8078 => [
       'system' => 8803,
@@ -65,7 +61,6 @@ function openy_update_dependencies() {
     8009 => [
       'system' => 8501,
       'block_content' => 8600,
-      'media_entity' => 8201,
     ],
     8012 => [
       'system' => 8803,
@@ -85,16 +80,33 @@ function openy_update_dependencies() {
     ],
   ];
 
-  // Run jquery_colorpicker_update_8200 after colorapi enabled.
-  $dependencies['jquery_colorpicker'] = [
-    8200 => [
-      'openy_txnm_color' => 8005,
-    ],
+  // The module that provides the text_with_summary field type has to be
+  // installed before the updates of core that load fields of that type: the
+  // entity definition update of system and the field updates of text.
+  // Installing text_with_summary loads every field storage, and the storage of
+  // a video media type still has the removed video_embed_field type until
+  // openy_media_video converts it to a string. That conversion changes raw
+  // config only: loading config entities needs the text_with_summary plugin,
+  // so the entities are refreshed by 10003 after the install.
+  $dependencies['openy'][11004] = [
+    'openy_media_video' => 10002,
+  ];
+  $dependencies['openy_media_video'][10003] = [
+    'openy' => 11004,
   ];
 
   $dependencies['system'] = [
     11102 => [
       'openy' => 11001,
+    ],
+    12002 => [
+      'openy' => 11004,
+    ],
+  ];
+
+  $dependencies['text'] = [
+    11001 => [
+      'openy' => 11004,
     ],
   ];
 
@@ -395,9 +407,6 @@ function openy_update_8029() {
   // Enable modules.
   \Drupal::service('module_installer')->install([
     'openy_group_schedules',
-  ]);
-  \Drupal::service('module_installer')->install([
-    'openy_prgf_group_schedules',
   ]);
   \Drupal::service('module_installer')->install([
     'groupex_form_cache',
@@ -1039,10 +1048,13 @@ function openy_update_8081() {
 }
 
 /**
- * Enable jquery_ui_tooltip module.
+ * Keep the update number that enabled the jQuery UI tooltip module.
+ *
+ * The installation wizard tooltip is plain JavaScript now, and the stub in the
+ * useless_machines release uninstalls the module. The function stays, with
+ * nothing to do, because sites may not have run it yet.
  */
 function openy_update_8083() {
-  \Drupal::service('module_installer')->install(['jquery_ui_tooltip']);
 }
 
 /**
@@ -1241,119 +1253,79 @@ function openy_update_11003(): string {
 }
 
 /**
- * Install text_with_summary on sites that predate the D12 core split.
+ * Install text_with_summary on sites that predate the core 12 split.
  *
- * Drupal 12 moved the text_with_summary field type/formatter/widget out of
- * core's text module into the now-required contrib module
- * drupal/text_with_summary. Composer always pulls the package in once a
- * site's composer.json requires ^12, but that doesn't enable the module on
- * a database that predates the split -- any body field using this field
- * type (lb_accordion's accordion_item, article_lb, and others across the
- * distro) keeps fataling with "text_with_summary plugin does not exist"
- * until the module is explicitly installed.
+ * Drupal 12 moved the text_with_summary field type, widget and formatter out
+ * of the text module into the contributed module drupal/text_with_summary.
+ * A database that predates the split has fields of that type but not the
+ * module, and those fields stop working until it is installed. Core refuses to
+ * run updates in that state; UpdateRequirementsHooks lifts the refusal while
+ * this update is pending.
  */
 function openy_update_11004(): string {
   if (\Drupal::moduleHandler()->moduleExists('text_with_summary')) {
     return 'text_with_summary is already installed.';
   }
-  // Core 11 still ships the field type inside text, and the package is not
-  // required by this profile's composer.json (it needs core ^11.5 || ^12,
-  // the profile still supports ^11.4): nothing to install without its code.
   if (!\Drupal::service('extension.list.module')->exists('text_with_summary')) {
-    return 'text_with_summary code not present (core 11 or package not required), skipped.';
+    return 'text_with_summary code is not present, skipped.';
+  }
+  if (!_openy_text_with_summary_storage_exists()) {
+    return 'No text_with_summary field storage, nothing to install.';
   }
   \Drupal::service('module_installer')->install(['text_with_summary']);
-  return 'Installed text_with_summary (D12 core split from text).';
+  return 'Installed text_with_summary (core 12 split from text).';
 }
 
 /**
- * Uninstall toolbar-dependent modules and remove removed core modules
- * (toolbar, history) from the enabled module list ahead of D12.
+ * Checks for a field storage of the type text_with_summary.
  *
- * Per W4-D3: the admin UI moves to core Navigation; toolbar has no D12
- * release and no replacement is planned. admin_toolbar(+_tools) depend
- * on core's removed toolbar module and must be uninstalled first (their
- * code still exists, so the normal uninstall path works). toolbar and
- * history no longer have providing code at all in D12, so they can't go
- * through the normal uninstall path; removing them from core.extension
- * directly is Drupal's own documented recommendation for core-removed
- * modules still listed as enabled after a major upgrade.
+ * Reads the config storage: loading field storages of a type whose plugin is
+ * missing fails.
+ *
+ * @return bool
+ *   TRUE when such a field storage exists.
  */
-function openy_update_11005(): string {
-  // Uninstalling toolbar strips 'access toolbar' from every role, so remember
-  // the holders for openy_update_11006() (moves them to 'access navigation').
-  $holders = \Drupal::state()->get('openy_update_11005.toolbar_roles', []);
-  foreach (\Drupal\user\Entity\Role::loadMultiple() as $role) {
-    if (!$role->isAdmin() && in_array('access toolbar', $role->getPermissions(), TRUE)) {
-      $holders[] = $role->id();
+function _openy_text_with_summary_storage_exists(): bool {
+  $config_storage = \Drupal::service('config.storage');
+  foreach ($config_storage->listAll('field.storage.') as $name) {
+    if (($config_storage->read($name)['type'] ?? NULL) === 'text_with_summary') {
+      return TRUE;
     }
   }
-  if ($holders) {
-    \Drupal::state()->set('openy_update_11005.toolbar_roles', array_values(array_unique($holders)));
-  }
-
-  $uninstalled = [];
-  $installer = \Drupal::service('module_installer');
-  foreach (['admin_toolbar_tools', 'admin_toolbar'] as $module) {
-    if (\Drupal::moduleHandler()->moduleExists($module)) {
-      $installer->uninstall([$module]);
-      $uninstalled[] = $module;
-    }
-  }
-
-  $removed = [];
-  foreach (['toolbar', 'history'] as $module) {
-    if (\Drupal::config('core.extension')->get("module.$module") === NULL) {
-      continue;
-    }
-    if (\Drupal::service('extension.list.module')->exists($module)) {
-      // 11.x: code present, a real uninstall removes config, permissions and schema.
-      $installer->uninstall([$module]);
-    }
-    else {
-      // 12: code gone, only the extension entry and schema version can be dropped.
-      \Drupal::configFactory()->getEditable('core.extension')->clear("module.$module")->save(TRUE);
-      \Drupal::keyValue('system.schema')->delete($module);
-    }
-    $removed[] = $module;
-  }
-
-  return sprintf(
-    'Uninstalled: %s. Toolbar/history removed (uninstalled when code present, else dropped from core.extension): %s.',
-    $uninstalled ? implode(', ', $uninstalled) : 'none',
-    $removed ? implode(', ', $removed) : 'none'
-  );
+  return FALSE;
 }
 
 /**
- * Install core Navigation and move 'access toolbar' roles to 'access navigation'.
+ * Install Navigation and move 'access toolbar' holders to 'access navigation'.
  *
- * Navigation first: Role::calculateDependencies() strips permissions no
- * installed module provides, so the grant must follow the install.
+ * The admin UI moves from the Toolbar module to core Navigation. The toolbar,
+ * admin_toolbar and admin_toolbar_tools modules are uninstalled by the stubs
+ * of useless_machines in the post updates that follow, and uninstalling
+ * toolbar strips its permission from every role, so the holders are moved
+ * here, before that.
  */
 function openy_update_11006(): string {
   if (!\Drupal::moduleHandler()->moduleExists('navigation')) {
     \Drupal::service('module_installer')->install(['navigation']);
   }
-  // Roles recorded by 11005 (its toolbar uninstall already stripped the
-  // permission) plus any role still holding 'access toolbar'.
-  $holders = \Drupal::state()->get('openy_update_11005.toolbar_roles', []);
-  $moved = [];
-  foreach (\Drupal\user\Entity\Role::loadMultiple() as $role) {
-    // isAdmin() first: hasPermission() is TRUE for admin roles.
-    if ($role->isAdmin()) {
-      continue;
-    }
-    $had = in_array('access toolbar', $role->getPermissions(), TRUE);
-    if (!$had && !in_array($role->id(), $holders, TRUE)) {
-      continue;
-    }
-    if ($had) {
-      $role->revokePermission('access toolbar');
-    }
-    $role->grantPermission('access navigation')->save();
-    $moved[] = $role->id();
+  $moved = array_filter(Role::loadMultiple(), '_openy_move_toolbar_permission');
+  return 'Navigation enabled. Roles moved to "access navigation": ' . ($moved ? implode(', ', array_keys($moved)) : 'none') . '.';
+}
+
+/**
+ * Swaps 'access toolbar' for 'access navigation' on one role.
+ *
+ * @param \Drupal\user\Entity\Role $role
+ *   The role to change.
+ *
+ * @return bool
+ *   TRUE when the role held 'access toolbar' and was changed.
+ */
+function _openy_move_toolbar_permission(Role $role): bool {
+  // Admin roles hold every permission; hasPermission() is TRUE for them.
+  if ($role->isAdmin() || !in_array('access toolbar', $role->getPermissions(), TRUE)) {
+    return FALSE;
   }
-  \Drupal::state()->delete('openy_update_11005.toolbar_roles');
-  return 'Navigation enabled. Roles moved to "access navigation": ' . ($moved ? implode(', ', $moved) : 'none') . '.';
+  $role->revokePermission('access toolbar')->grantPermission('access navigation')->save();
+  return TRUE;
 }

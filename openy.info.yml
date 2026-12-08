@@ -40,12 +40,10 @@ install:
   - drupal:taxonomy
   - drupal:telephone
   - drupal:text
+  - text_with_summary:text_with_summary
   - drupal:navigation
   - drupal:views
   # - drupal:tour
-  # Compatibility
-  - jquery_ui_tooltip:jquery_ui_tooltip
-  - jquery_ui_tabs:jquery_ui_tabs
   # Contrib modules.
   - captcha:captcha
   # - ckeditor_bootstrap_buttons:ckeditor_bootstrap_buttons
@@ -83,3 +81,4 @@ install:
 themes:
   - openy_admin
   - claro
+upgrade_tool_tracked: true
