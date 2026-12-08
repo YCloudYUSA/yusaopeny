@@ -232,36 +232,8 @@
       ]
     },
     "patches": {
-      "drupal/address": {
-        "Issue #3629639: Drupal 12 compatibility (MR !107)": "https://git.drupalcode.org/project/address/-/merge_requests/107.diff"
-      },
-      "drupal/date_augmenter": {
-        "Issue #3597042: Drupal 12 compatibility (MR !15)": "https://git.drupalcode.org/project/date_augmenter/-/merge_requests/15.diff"
-      },
-      "drupal/embed": {
-        "Issue #3612593: Drupal 12 compatibility (MR !31)": "https://git.drupalcode.org/project/embed/-/merge_requests/31.diff"
-      },
-      "drupal/exif_orientation": {
-        "Issue #3597991: Drupal 12 compatibility (project update bot MR !18)": "https://git.drupalcode.org/project/exif_orientation/-/merge_requests/18.diff"
-      },
-      "drupal/jquery_ui": {
-        "Issue #3599351: Drupal 12 compatibility (MR !25)": "https://git.drupalcode.org/project/jquery_ui/-/merge_requests/25.diff"
-      },
-      "drupal/layout_builder_operation_link": {
-        "Issue #3599563: Drupal 12 compatibility (MR !12)": "https://git.drupalcode.org/project/layout_builder_operation_link/-/merge_requests/12.diff"
-      },
-      "drupal/bootstrap_styles": {
-        "Issue #3629649: Drupal 12 compatibility (MR !88)": "https://git.drupalcode.org/project/bootstrap_styles/-/merge_requests/88.diff"
-      },
-      "drupal/ckeditor5_plugin_pack": {
-        "Issue #3629651: Drupal 12 compatibility (MR !50)": "https://git.drupalcode.org/project/ckeditor5_plugin_pack/-/merge_requests/50.diff"
-      },
       "drupal/ckeditor5_premium_features": {
-        "Issue #3630275: Replace Request::get() in the installer controller (merge request 55, 2.0.x, what 2.0.0-beta2 still lacks)": "patches/ckeditor5_premium_features/3630275-replace-request-get-mr55-2.0.0-beta2.patch",
-        "Issue #3629652: Drupal 12 compatibility (MR !51)": "https://git.drupalcode.org/project/ckeditor5_premium_features/-/merge_requests/51.diff"
-      },
-      "drupal/ctools": {
-        "Issue #3629656: Drupal 12 compatibility (MR !106)": "https://git.drupalcode.org/project/ctools/-/merge_requests/106.diff"
+        "Issue #3630275: Replace Request::get() in the installer controller (merge request 55, 2.0.x, what 2.0.0-beta2 still lacks)": "patches/ckeditor5_premium_features/3630275-replace-request-get-mr55-2.0.0-beta2.patch"
       },
       "drupal/fontyourface": {
         "Issue #3630630: Font display hook runs after the provider submodules, so no font stylesheet is attached": "https://git.drupalcode.org/project/fontyourface/-/merge_requests/20.diff"
@@ -270,8 +242,7 @@
         "2647312 - Use SubFormState in plugin selectors": "https://www.drupal.org/files/issues/2024-05-14/2647312-38-use-subformstate.patch"
       },
       "drupal/inline_entity_form": {
-        "Issue #2581223: Support for configuration entities": "patches/inline_entity_form/2581223-support-for-configuration-entities-rebased-3.1.0.patch",
-        "Drupal 12: RenderElementBase, explicit initial preprocess, core ^12 (#3585018)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/311c39d5ecaf5f10cd78d9d18a41fc1c0f729bba/patches/inline_entity_form/d12-renderelementbase-core12.patch"
+        "Issue #2581223: Support for configuration entities": "patches/inline_entity_form/2581223-support-for-configuration-entities-rebased-3.1.0.patch"
       },
       "drupal/core": {
         "D12 beta1: ConstraintManager::create() scalar-option regression (ValidKeys '<infer>')": "https://gist.githubusercontent.com/podarok/21921364e297e865084d4249938d547b/raw/constraint-manager-validkeys-scalar-fix.patch",
@@ -279,13 +250,6 @@
       },
       "solarium/solarium": {
         "PHP 8.5 null array key in convertToKeyValueArray (no upstream fix)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/1b0cff304f5eea1664d9d47c379eaa87089842a3/patches/solarium/null-key-array-key-exists.patch"
-      },
-      "drupal/rabbit_hole": {
-        "Drupal 12: attribute plugin discovery, core ^12 (#3591353)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/311c39d5ecaf5f10cd78d9d18a41fc1c0f729bba/patches/rabbit_hole/d12-attribute-discovery.patch"
-      },
-      "drupal/google_tag": {
-        "Issue #3560958 follow-up: getSubscribedEvents() return type (MR !144 as of 2.0.9)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/311c39d5ecaf5f10cd78d9d18a41fc1c0f729bba/patches/google_tag/getsubscribedevents-return-type.patch",
-        "Drupal 12: plugin attribute class, keyed schema constraint, page_attachments order, core ^12 (#3598653)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/311c39d5ecaf5f10cd78d9d18a41fc1c0f729bba/patches/google_tag/d12-attribute-schema-order.patch"
       },
       "drupal/video": {
         "Issue #3508999: PHP 8.4 implicit nullable \\SplString in VideoRemoteStreamWrapper::basePath()": "https://git.drupalcode.org/project/video/-/merge_requests/31.diff"
