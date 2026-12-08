@@ -88,9 +88,15 @@ function openy_update_dependencies() {
   // openy_media_video converts it to a string. That conversion changes raw
   // config only: loading config entities needs the text_with_summary plugin,
   // so the entities are refreshed by 10003 after the install.
-  $dependencies['openy'][11004] = [
-    'openy_media_video' => 10002,
-  ];
+  //
+  // Core treats an update of a module that is not installed as missing and
+  // then blocks every update, so the ordering is declared only when
+  // openy_media_video is installed.
+  if (\Drupal::moduleHandler()->moduleExists('openy_media_video')) {
+    $dependencies['openy'][11004] = [
+      'openy_media_video' => 10002,
+    ];
+  }
   $dependencies['openy_media_video'][10003] = [
     'openy' => 11004,
   ];
