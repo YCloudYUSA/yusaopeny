@@ -61,7 +61,6 @@
     "drupal/openy_gtranslate": "^2.1",
     "drupal/openy_mappings": "^1.2",
     "drupal/openy_node_session": "^2.3",
-    "drupal/openy_pef_gxp_sync": "^2.1",
     "drupal/openy_repeat": "^4.1",
     "drupal/openy_socrates": "^1.2.1",
     "drupal/views_field_formatter": "^4.2",
