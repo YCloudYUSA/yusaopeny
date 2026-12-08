@@ -10,19 +10,19 @@
     "drupal/activenet": "^1.0",
     "drupal/address": "^1.8 || ^2.0",
     "drupal/addtoany": "^2.0",
-    "drupal/admin_toolbar": "^3.2",
     "drupal/advanced_help_block": "^1.0",
-    "drupal/better_exposed_filters": "^7.0.5",
-    "drupal/blazy": "^2.4 || ~3.0.0 || ~3.1.0",
+    "drupal/better_exposed_filters": "^8.0",
     "drupal/bootstrap_layout_builder": ">=2.1.4",
     "drupal/bootstrap_styles": "<=1.1.6 || ~1.2.1",
     "drupal/captcha": "^1.10 || ^2.0 || ^2.0@beta",
     "drupal/ckeditor5_paste_filter": "~1.1.0",
+    "drupal/claro": "^3.0",
     "drupal/colorapi": "^1.1 || ^2.0",
     "drupal/confi": "^4.2",
     "drupal/config_update": "^1.6 || ^2 || ^2.0@alpha",
-    "drupal/core": "^11.4",
-    "drupal/core-composer-scaffold": "^11.4",
+    "drupal/contact": "^1.0",
+    "drupal/core": "^11.4 || ^12",
+    "drupal/core-composer-scaffold": "^11.4 || ^12",
     "drupal/crop": "^2",
     "drupal/css_editor": "^1.3 || ^2",
     "drupal/csv_serialization": "^3 || ^3.0@beta || ^4.0",
@@ -30,7 +30,7 @@
     "drupal/custom_formatters": "^4.0@beta || ^4.1@beta",
     "drupal/datalayer": "^1.0 || ^2.0 || ^2.0@RC",
     "drupal/daxko": "^1.0",
-    "drupal/draggableviews": "^2.1",
+    "drupal/draggableviews": "^2.1 || ^3.0",
     "drupal/dropzonejs": "2.1 || ^2.5",
     "drupal/easy_breadcrumb": "^2",
     "drupal/editor_advanced_link": "^1 || ^2.1",
@@ -43,15 +43,11 @@
     "drupal/field_group": "^3.0 || ^4.0",
     "drupal/focal_point": "^2 || ^2.0@alpha",
     "drupal/fontyourface": "^4.1.0",
-    "drupal/geolocation": "^3.0",
-    "drupal/google_analytics": "^2.5 || ^3.1 || ^4.0 || ^4.0@alpha",
+    "drupal/geolocation": "^3.0 || ^4",
     "drupal/google_tag": "^1.4 || ^2.0",
     "drupal/hal": "^1.0 || ^2.0",
-    "drupal/image_widget_crop": "^2.4",
-    "drupal/inline_entity_form": "3.0.0-rc21 as 2.0.0-rc10",
-    "drupal/jquery_ui_tabs": "^2.0",
-    "drupal/jquery_ui_tooltip": "^2.0",
-    "drupal/jquery_ui_touch_punch": "^1.1",
+    "drupal/image_widget_crop": "^2.4 || ^3",
+    "drupal/inline_entity_form": "^3.1",
     "drupal/libraries": "^3.0 || ^4.0",
     "drupal/link_attributes": "^1 || ^2",
     "drupal/metatag": "^1 || ^2",
@@ -59,7 +55,7 @@
     "drupal/migrate_source_csv": "^3",
     "drupal/migrate_tools": "^5.0 || ^6",
     "drupal/openy_branch_selector": "^1.0.3",
-    "drupal/openy_carnation": "^4.2",
+    "drupal/openy_carnation": "^4.2 || ^5.0",
     "drupal/openy_daxko2": "^1.0",
     "drupal/openy_er": "^1.0",
     "drupal/openy_gtranslate": "^1 || ^2.0.0",
@@ -77,26 +73,26 @@
     "drupal/rabbit_hole": "^1.1 || ^2.0",
     "drupal/recaptcha": "^3.5@RC",
     "drupal/redirect": "^1",
-    "drupal/responsive_favicons": "^2.0 || ^3.0",
+    "drupal/responsive_favicons": "^2.0 || ^3.0 || ^4.0@beta",
     "drupal/scheduler": "^2 || ^2.0@RC",
     "drupal/search_api": "^1.31",
     "drupal/search_api_solr": "^4.3.1",
+    "drupal/shortcut": "^2.0",
     "drupal/simple_menu_icons": "^2.2 || ^3",
-    "drupal/simple_sitemap": "^3.7 || ^4.1",
-    "drupal/slick": "^2 || ^3.0",
-    "drupal/slick_views": "^2 || ^3.0",
+    "drupal/simple_sitemap": "^4.1 || ^5.0 || 5.x-dev",
     "drupal/ws_small_y": "^2.0",
     "drupal/social_feed_fetcher": "^3.1",
+    "drupal/telephone": "^1.0",
+    "drupal/text_with_summary": "^1.0",
     "drupal/token": "^1.11",
     "drupal/token_filter": "^1 || ^2.0",
     "drupal/trash": "^3.0",
-    "drupal/twig_tweak": "^3.4",
-    "drupal/tzfield": "^1.3",
-    "drupal/upgrade_tool": "^4.2",
-    "drupal/vendor_stream_wrapper": "^2.0.1",
+    "drupal/twig_tweak": "^3.4 || ^4",
+    "drupal/tzfield": "^1.3 || ^2.0",
+    "drupal/upgrade_tool": "^4.2 || ^5.0",
+    "drupal/vendor_stream_wrapper": "^2.0.1 || ^3.0",
     "drupal/verf": "^2.0",
     "drupal/video": "^1.5 || ^3",
-    "drupal/video_embed_field": "^2.0 || ^3.0@beta || ~3.0.0",
     "drupal/views_block_filter_block": "^1.2 || ^2.0",
     "drupal/views_data_export": "^1.0 || 1.0-rc1",
     "drupal/views_infinite_scroll": "^1.7 || ^2",
@@ -105,27 +101,20 @@
     "grt107/grt-youtube-popup": "^1.0",
     "league/csv": "^9.11.0 !=9.12.0",
     "library-davekoelle/alphanum": "1.0.0",
-    "library-jaypan/jquery_colorpicker": "1.0.1",
     "library-smonetti/btbutton": "1.0.2",
     "library-vakata/jstree": "^3.3",
     "mpdf/mpdf": "^7 || ^8.1 || v8.0.4 || ~v8.0.4",
-    "npm-asset/blazy": "^1.8",
-    "npm-asset/dropzone": "^5.5",
-    "npm-asset/jquery-ui-touch-punch": "^0.2.3",
-    "npm-asset/jquery.easing": "^1.4",
-    "npm-asset/slick-carousel": "^1.8 || ^2.7",
-    "oomphinc/composer-installers-extender": "^1.1 || ^2.0.0",
     "open-y-subprojects/common_scss": "dev-main",
     "open-y-subprojects/openy_content_core": "^3.0",
-    "open-y-subprojects/openy_custom": "^3.2.0",
+    "open-y-subprojects/openy_custom": "^3.2.0 || ^5.0",
     "open-y-subprojects/openy_daxko_gxp_syncer": "^1.2",
-    "open-y-subprojects/openy_features": "^5.2",
+    "open-y-subprojects/openy_features": "^5.2 || ^6.0",
     "open-y-subprojects/openy_focal_point": "^2.1",
     "open-y-subprojects/openy_hours_formatter": "^2.0 || ^3.0.0",
-    "open-y-subprojects/openy_map": "^6@beta || ^6.0.0",
+    "open-y-subprojects/openy_map": "^6@beta || ^6.0.0 || ^7.0",
     "open-y-subprojects/ynorth_gxp_spots_proxy": "^1.0.1",
     "ycloudyusa/y_pef_schedule": "^1.0 || ^2.1",
-    "ycloudyusa/useless_machines": "^2.2.0",
+    "ycloudyusa/useless_machines": "^3.1",
     "ycloudyusa/embedded_groupexpro_schedule": "^1.0",
     "drupal/lb_testimonial_blocks": "^2.0",
     "ycloudyusa/y_lb": "^5.1",
@@ -135,10 +124,9 @@
     "ymcatwincities/media_entity_document": "*",
     "drupal/ymca_sync": "^10 || ^11",
     "ycloudyusa/ws_outsiders": "dev-main",
-    "drupal/media_directories": "2.2.x-dev"
+    "ycloudyusa/linkedin-api-php-client": "^0.2"
   },
   "require-dev": {
-    "consolidation/robo": "^3 || ^4 || ~5.0.0",
     "drush/drush": "^12 || ~13.0.0",
     "open-y-subprojects/openy_docs": "dev-main"
   },
@@ -152,23 +140,6 @@
     {
       "type": "composer",
       "url": "https://packages.drupal.org/8"
-    },
-    {
-      "type": "composer",
-      "url": "https://asset-packagist.org"
-    },
-    {
-      "type": "package",
-      "package": {
-        "name": "library-jaypan/jquery_colorpicker",
-        "type": "drupal-library",
-        "version": "1.0.1",
-        "source": {
-          "type": "git",
-          "url": "https://github.com/jaypan/jquery_colorpicker",
-          "reference": "da978ae124c57817021b3166a31881876882f5f9"
-        }
-      }
     },
     {
       "type": "git",
@@ -254,59 +225,24 @@
         "type:drupal-theme"
       ],
       "docroot/libraries/{$name}": [
-        "type:drupal-library",
-        "type:bower-asset",
-        "type:npm-asset"
+        "type:drupal-library"
       ],
       "docs/": [
         "open-y-subprojects/openy_docs"
       ]
     },
-    "installer-types": [
-      "openy-docs"
-    ],
     "patches": {
-      "drupal/admin_toolbar": {
-        "Issue #3335841 - Admin toolbar menu z-index increase": "https://www.drupal.org/files/issues/2023-02-06/3335841-2.patch",
-        "Issue #3385337 - Defer menu link rebuilds to reduce queries during module install": "https://git.drupalcode.org/project/admin_toolbar/-/merge_requests/209.diff"
-      },
-      "drupal/ckeditor5_font": {
-        "Issue #3368736: no config schema' Error after update to Drupal 10.1.0": "https://www.drupal.org/files/issues/2024-06-25/ckeditor5_font-schema-fix-10.3.x-3368736-48_0.patch",
-        "Issue #3350333: TypeError: array_filter(): Argument #1 ($array) must be of type array.": "https://www.drupal.org/files/issues/2023-04-21/3350333-5.patch"
-      },
-      "drupal/commerce_cart_api": {
-        "Allow Drupal 10": "https://git.drupalcode.org/project/commerce_cart_api/-/merge_requests/3.patch"
+      "drupal/ckeditor5_premium_features": {
+        "Issue #3630275: Replace Request::get(), template_preprocess_textarea() and _ckeditor5_theme_css() (merge request 55, 2.0.x)": "patches/ckeditor5_premium_features/3630275-replace-request-get-mr55-2.0.0-beta1.patch"
       },
       "drupal/fontyourface": {
         "Issue #3630630: Font display hook runs after the provider submodules, so no font stylesheet is attached": "https://git.drupalcode.org/project/fontyourface/-/merge_requests/20.diff"
-      },
-      "drupal/jquery_colorpicker": {
-        "Use library directory instead vendor": "https://gist.githubusercontent.com/manachynskyi/3b059456ce97dd4380ff0c0e85f41696/raw/4cf7103c75849b2b474424fe9d8ad969192dd779/library_path_update.patch"
-      },
-      "drupal/media_entity": {
-        "2918172 - Media Entity upgrade -> add revision fields": "https://www.drupal.org/files/issues/2918172-5.patch",
-        "2918172 - Media Entity upgrade -> core fails on absent column revision_uid": "https://www.drupal.org/files/issues/2918172-6-8.4.4.patch"
-      },
-      "drupal/media_entity_video": {
-        "3149789 - Add a 3.x branch with an update path to the video source in core.": "https://www.drupal.org/files/issues/2020-06-11/3149789-4.patch"
       },
       "drupal/plugin": {
         "2647312 - Use SubFormState in plugin selectors": "https://www.drupal.org/files/issues/2024-05-14/2647312-38-use-subformstate.patch"
       },
       "drupal/inline_entity_form": {
-        "Issue #2581223: Support for configuration entities": "https://www.drupal.org/files/issues/2025-08-04/rebasepatch_0.patch"
-      },
-      "drupal/core": {
-        "Issue #3492438: Reduce route rebuilds during module installation": "https://git.drupalcode.org/project/drupal/-/merge_requests/14231.diff"
-      },
-      "drupal/video_embed_field": {
-        "Allow creation of new Video Embed Field media entities using the Media Browser": "https://www.drupal.org/files/issues/2024-09-25/video_embed_field-3039873-45.patch"
-      },
-      "drupal/rabbit_hole": {
-        "PHP 8.4 implicit nullable fixes from 8.x-1.x commit a9e6f36 (unreleased after 8.x-1.2)": "https://git.drupalcode.org/project/rabbit_hole/-/commit/a9e6f3621d692836b4be48dc62eaa0bfe63a0b06.diff"
-      },
-      "drupal/google_tag": {
-        "Issue #3560958: PHP 8.5 SplObjectStorage::contains() deprecated, use offsetExists()": "https://git.drupalcode.org/project/google_tag/-/merge_requests/129.diff"
+        "Issue #2581223: Support for configuration entities": "patches/inline_entity_form/2581223-support-for-configuration-entities-rebased-3.1.0.patch"
       },
       "drupal/video": {
         "Issue #3508999: PHP 8.4 implicit nullable \\SplString in VideoRemoteStreamWrapper::basePath()": "https://git.drupalcode.org/project/video/-/merge_requests/31.diff"

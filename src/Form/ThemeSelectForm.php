@@ -64,7 +64,7 @@ class ThemeSelectForm extends FormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state, array &$install_state = NULL) {
     // Get all available themes.
-    $themes = $this->themeHandler->rebuildThemeData();
+    $themes = \Drupal::service('extension.list.theme')->reset()->getList();
     // Get Website Services themes for selection.
     $openy_themes = self::getOpenyThemes();
     $form['#title'] = $this->t('Select theme');

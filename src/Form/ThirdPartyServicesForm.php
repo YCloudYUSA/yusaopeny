@@ -8,7 +8,7 @@ use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Symfony\Component\DependencyInjection\ContainerInterface;
-use Drupal\Core\File\FileSystemInterface;
+use Drupal\Core\File\FileExists;
 
 /**
  * Defines a form for setting Third party services parameters during install.
@@ -291,7 +291,7 @@ class ThirdPartyServicesForm extends FormBase {
     $result = TRUE;
     $snippets = google_tag_snippets();
     foreach ($snippets as $type => $snippet) {
-      $path = \Drupal::service('file_system')->saveData($snippet, "public://js/google_tag.$type.js", FileSystemInterface::EXISTS_REPLACE);
+      $path = self::service('file_system')->saveData($snippet, "public://js/google_tag.$type.js", FileExists::Replace);
       $result = !$path ? FALSE : $result;
     }
     if (!$result) {
@@ -300,9 +300,24 @@ class ThirdPartyServicesForm extends FormBase {
     else {
       $messenger->addMessage(t('Created three snippet files based on configuration.'));
       $this->collectionOptimizer->deleteAll();
-      _drupal_flush_css_js();
+      self::service('asset.query_string')->reset();
     }
     return TRUE;
+  }
+
+  /**
+   * Gets a service.
+   *
+   * Static, so the constructor stays as it is.
+   *
+   * @param string $id
+   *   The service id.
+   *
+   * @return object
+   *   The service.
+   */
+  private static function service(string $id): object {
+    return \Drupal::service($id);
   }
 
 }
