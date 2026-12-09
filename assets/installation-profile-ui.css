@@ -1,14 +1,16 @@
 /* Tooltips */
 
 .openy-tooltip {
+  position: absolute;
+  z-index: 1500;
+  max-width: 300px;
+  padding: 8px;
   background: white !important;
   border: 1px solid grey;
   box-shadow: 0 0 15px grey;
 }
 
-.openy-tooltip .ui-tooltip-content {}
-
-.openy-tooltip .ui-tooltip-content p {
+.openy-tooltip p {
   margin: 0 0 1em 0;
 }
 

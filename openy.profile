@@ -356,7 +356,7 @@ function openy_install_theme(array &$install_state) {
   $config_factory
     ->getEditable('system.theme')
     ->set('default', $theme)
-    ->save(TRUE);
+    ->save();
   $theme_operations[] = ['openy_enable_theme', (array) $theme];
   return ['operations' => array_merge($module_operations, $migrate_operations, $uninstall_operations, $theme_operations)];
 }

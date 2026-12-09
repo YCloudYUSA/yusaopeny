@@ -6,7 +6,7 @@ installation_ui:
   js:
     assets/installation-profile-ui.js: {}
   dependencies:
-    - jquery_ui_tooltip/tooltip
+    - core/drupal
     - core/drupal.dialog
     - core/once
 
