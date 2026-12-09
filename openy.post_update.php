@@ -122,7 +122,7 @@ function openy_post_update_deprecate_entity_browser_media_directories() {
     }
   }
 
-  return "Media Directories modules uninstalled. Entity Browser configs deleted. Remove drupal/entity_browser and drupal/media_directories from composer.json manually.";
+  return "Media Directories modules uninstalled. Entity Browser configs deleted. Remove drupal/media_directories from your composer.json manually if it is required there.";
 }
 
 /**
