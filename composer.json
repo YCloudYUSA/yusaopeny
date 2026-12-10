@@ -40,7 +40,7 @@
     "drupal/entity_embed": "^1.5",
     "drupal/entity_reference_revisions": "^1.6",
     "drupal/exif_orientation": "^1.5",
-    "drupal/field_group": "^3.0 || ^4.0",
+    "drupal/field_group": "^3.0 || ^4.0 || ^5.0.0-beta1",
     "drupal/focal_point": "^2 || ^2.0@alpha",
     "drupal/fontyourface": "^4.3.1",
     "drupal/geolocation": "^3.0 || ^4",
