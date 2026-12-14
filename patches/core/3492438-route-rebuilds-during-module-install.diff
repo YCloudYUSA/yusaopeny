@@ -1,0 +1,138 @@
+diff --git a/core/lib/Drupal/Core/Extension/ModuleInstaller.php b/core/lib/Drupal/Core/Extension/ModuleInstaller.php
+index b1b794bca580f1ffc498fcd1aa5e57e262d0475b..3fe4275e812142e58483f939fff4f809f1140eee 100644
+--- a/core/lib/Drupal/Core/Extension/ModuleInstaller.php
++++ b/core/lib/Drupal/Core/Extension/ModuleInstaller.php
+@@ -231,27 +231,23 @@ public function install(array $module_list, $enable_dependencies = TRUE) {
+       // module weight.
+       $extension_config = \Drupal::configFactory()->getEditable('core.extension');
+       $installed_modules = $extension_config->get('module') ?: [];
+-    }
+-    if (!InstallerKernel::installationAttempted()) {
+-      // If the container was rebuilt during hook_install() it might not have
+-      // the 'router.route_provider.old' service.
+-      if (\Drupal::hasService('router.route_provider.old')) {
+-        \Drupal::getContainer()->set('router.route_provider', \Drupal::service('router.route_provider.old'));
+-      }
+-      if (!\Drupal::service('router.route_provider.lazy_builder')->hasRebuilt()) {
++      // Rebuild routes after each module group so that hook_install in
++      // subsequent groups can access routes from previously installed modules.
++      // Skip during site installation - routes will be rebuilt at
++      // install_finished().
++      // @see https://www.drupal.org/project/drupal/issues/3492438
++      if (!InstallerKernel::installationAttempted()) {
++        // If the container was rebuilt during hook_install() it might not have
++        // the 'router.route_provider.old' service.
++        if (\Drupal::hasService('router.route_provider.old')) {
++          \Drupal::getContainer()->set('router.route_provider', \Drupal::service('router.route_provider.old'));
++        }
+         // Rebuild routes after installing module. This is done here on top of
+         // \Drupal\Core\Routing\RouteBuilder::destruct to not run into errors on
+         // fastCGI which executes ::destruct() after the module installation
+         // page was sent already.
+         \Drupal::service('router.builder')->rebuild();
+       }
+-      else {
+-        // Rebuild the router immediately if it is marked as needing a rebuild.
+-        // @todo Work this through a bit more. This fixes
+-        //   \Drupal\Tests\standard\Functional\StandardTest::testStandard()
+-        //   after separately out the optional configuration install.
+-        \Drupal::service('router.builder')->rebuildIfNeeded();
+-      }
+     }
+ 
+     $this->moduleHandler->invokeAll('modules_installed', [$module_list, $sync_status]);
+diff --git a/core/lib/Drupal/Core/Routing/RouteProviderLazyBuilder.php b/core/lib/Drupal/Core/Routing/RouteProviderLazyBuilder.php
+index 65d20600ea19696810853ea3ef2ca9f1420361ad..ec2450a6c9e6f06e23b29bc383880e186b477b70 100644
+--- a/core/lib/Drupal/Core/Routing/RouteProviderLazyBuilder.php
++++ b/core/lib/Drupal/Core/Routing/RouteProviderLazyBuilder.php
+@@ -2,6 +2,7 @@
+ 
+ namespace Drupal\Core\Routing;
+ 
++use Drupal\Core\Installer\InstallerKernel;
+ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
+ use Symfony\Component\HttpFoundation\Request;
+ 
+@@ -43,6 +44,21 @@ class RouteProviderLazyBuilder implements PreloadableRouteProviderInterface, Eve
+    */
+   protected $rebuilding = FALSE;
+ 
++  /**
++   * Static flag to track if router was rebuilt during site installation.
++   *
++   * This static flag persists across container rebuilds during installation,
++   * preventing redundant route rebuilds. It is only used when
++   * InstallerKernel::installationAttempted() returns TRUE; outside of
++   * installation (e.g., config import), this flag is ignored to ensure
++   * new modules get their routes rebuilt.
++   *
++   * @var bool
++   *
++   * @see https://www.drupal.org/project/drupal/issues/3492438
++   */
++  protected static $installerRebuilt = FALSE;
++
+   /**
+    * RouteProviderLazyBuilder constructor.
+    *
+@@ -57,13 +73,26 @@ public function __construct(RouteProviderInterface $route_provider, RouteBuilder
+   }
+ 
+   /**
+-   * Gets the real route provider service and rebuilds the router id necessary.
++   * Gets the real route provider service and rebuilds the router if necessary.
++   *
++   * During site installation, a static flag is used to prevent redundant
++   * route rebuilds across container rebuilds. Outside of installation, routes
++   * are always rebuilt when needed to ensure new modules have their routes
++   * available.
+    *
+    * @return \Drupal\Core\Routing\RouteProviderInterface
+    *   The route provider service.
++   *
++   * @see https://www.drupal.org/project/drupal/issues/3492438
+    */
+   protected function getRouteProvider() {
+-    if (!$this->rebuilt && !$this->rebuilding) {
++    // Only use the static rebuilt flag during site installation.
++    // Outside of installation, routes must rebuild for new modules.
++    $skipRebuild = $this->rebuilding;
++    if (InstallerKernel::installationAttempted()) {
++      $skipRebuild = $skipRebuild || static::$installerRebuilt;
++    }
++    if (!$skipRebuild) {
+       $this->routeBuilder->rebuild();
+     }
+     return $this->routeProvider;
+@@ -129,6 +158,21 @@ public function hasRebuilt() {
+     return $this->rebuilt;
+   }
+ 
++  /**
++   * Sets the rebuilt flag.
++   *
++   * Used by ModuleInstaller::updateKernel() to preserve rebuilt state
++   * across container rebuilds during module installation.
++   *
++   * @param bool $rebuilt
++   *   The rebuilt state to set.
++   *
++   * @see https://www.drupal.org/project/drupal/issues/3492438
++   */
++  public function setRebuilt(bool $rebuilt): void {
++    $this->rebuilt = $rebuilt;
++  }
++
+   /**
+    * {@inheritdoc}
+    */
+@@ -151,6 +195,9 @@ public function routerRebuilding() {
+   public function routerRebuildFinished() {
+     $this->rebuilding = FALSE;
+     $this->rebuilt = TRUE;
++    if (InstallerKernel::installationAttempted()) {
++      static::$installerRebuilt = TRUE;
++    }
+   }
+ 
+   /**
