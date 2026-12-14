@@ -1,0 +1,583 @@
+From de7ba057f917d2b09ad6b25500055512498a2058 Mon Sep 17 00:00:00 2001
+From: Fons Vandamme <fonsv@ndamme.be>
+Date: Sun, 13 Dec 2026 13:15:55 +0100
+Subject: [PATCH 1/2] Issue #3640961: Declare the core libraries each library's
+ script is called with, and test it
+
+Adds core/jquery, core/drupal, core/drupalSettings, core/once and
+core/drupal.debounce directly to the 36 libraries whose scripts use them,
+including those that only got them through another library.
+
+WebformLibraryDependenciesTest reads every *.libraries.yml in Webform and its
+submodules and fails when a library's script is called with a global its own
+dependencies do not provide.
+---
+ ...ebform_bootstrap_test_module.libraries.yml |   3 +
+ .../webform_bootstrap.libraries.yml           |   2 +
+ ...ebform_clientside_validation.libraries.yml |   6 +
+ .../webform_jqueryui_buttons.libraries.yml    |   3 +
+ .../webform_jqueryui_datepicker.libraries.yml |   1 +
+ .../webform_share/webform_share.libraries.yml |   2 +
+ modules/webform_ui/webform_ui.libraries.yml   |   5 +
+ .../Unit/WebformLibraryDependenciesTest.php   | 124 ++++++++++++++++++
+ webform.libraries.yml                         |  77 +++++++++++
+ 9 files changed, 223 insertions(+)
+ create mode 100644 tests/src/Unit/WebformLibraryDependenciesTest.php
+
+diff --git a/modules/webform_bootstrap/tests/modules/webform_bootstrap_test_module/webform_bootstrap_test_module.libraries.yml b/modules/webform_bootstrap/tests/modules/webform_bootstrap_test_module/webform_bootstrap_test_module.libraries.yml
+index ece29e93c..6664921d9 100644
+--- a/modules/webform_bootstrap/tests/modules/webform_bootstrap_test_module/webform_bootstrap_test_module.libraries.yml
++++ b/modules/webform_bootstrap/tests/modules/webform_bootstrap_test_module/webform_bootstrap_test_module.libraries.yml
+@@ -4,3 +4,6 @@ webform_bootstrap_test_module:
+       css/webform_bootstrap_test_module.css: {}
+   js:
+     js/webform_bootstrap_test_module.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
+diff --git a/modules/webform_bootstrap/webform_bootstrap.libraries.yml b/modules/webform_bootstrap/webform_bootstrap.libraries.yml
+index 77259f115..546e9a177 100644
+--- a/modules/webform_bootstrap/webform_bootstrap.libraries.yml
++++ b/modules/webform_bootstrap/webform_bootstrap.libraries.yml
+@@ -5,4 +5,6 @@ webform_bootstrap:
+     theme:
+       css/webform_bootstrap.css: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
+     - webform/webform.states
+diff --git a/modules/webform_clientside_validation/webform_clientside_validation.libraries.yml b/modules/webform_clientside_validation/webform_clientside_validation.libraries.yml
+index 6073b461e..0cd727a72 100644
+--- a/modules/webform_clientside_validation/webform_clientside_validation.libraries.yml
++++ b/modules/webform_clientside_validation/webform_clientside_validation.libraries.yml
+@@ -2,6 +2,9 @@ webform_clientside_validation.novalidate:
+   js:
+     js/webform_clientside_validation.novalidate.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - clientside_validation_jquery/cv.jquery.validate
+ 
+ webform_clientside_validation.ife:
+@@ -11,4 +14,7 @@ webform_clientside_validation.ife:
+     component:
+       css/webform_clientside_validation.ife.css: { }
+   dependencies:
++    - core/jquery
++    - core/drupalSettings
++    - core/once
+     - clientside_validation_jquery/cv.jquery.validate.ife
+diff --git a/modules/webform_jqueryui_buttons/webform_jqueryui_buttons.libraries.yml b/modules/webform_jqueryui_buttons/webform_jqueryui_buttons.libraries.yml
+index 5e01e7d56..24f0b26a2 100644
+--- a/modules/webform_jqueryui_buttons/webform_jqueryui_buttons.libraries.yml
++++ b/modules/webform_jqueryui_buttons/webform_jqueryui_buttons.libraries.yml
+@@ -2,5 +2,8 @@ webform_jqueryui_buttons.element:
+   js:
+     js/webform_jqueryui_buttons.element.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - jquery_ui_button/button
+   deprecated: The "%library_id%" asset library is deprecated. jQueryUI is no longer maintained. See https://www.drupal.org/node/3064015
+diff --git a/modules/webform_jqueryui_datepicker/webform_jqueryui_datepicker.libraries.yml b/modules/webform_jqueryui_datepicker/webform_jqueryui_datepicker.libraries.yml
+index ec85876fe..061b10088 100644
+--- a/modules/webform_jqueryui_datepicker/webform_jqueryui_datepicker.libraries.yml
++++ b/modules/webform_jqueryui_datepicker/webform_jqueryui_datepicker.libraries.yml
+@@ -5,6 +5,7 @@ webform_jqueryui_datepicker.element:
+   js:
+     js/webform_jqueryui_datepicker.element.js: {}
+   dependencies:
++    - core/drupal
+     - core/drupalSettings
+     - core/drupal.date
+     - core/jquery
+diff --git a/modules/webform_share/webform_share.libraries.yml b/modules/webform_share/webform_share.libraries.yml
+index 63d43c09a..055cc136d 100644
+--- a/modules/webform_share/webform_share.libraries.yml
++++ b/modules/webform_share/webform_share.libraries.yml
+@@ -6,6 +6,8 @@ webform_share.admin:
+     js/webform_share.admin.js: {}
+   dependencies:
+     - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.announce
+ 
+ webform_share.page:
+diff --git a/modules/webform_ui/webform_ui.libraries.yml b/modules/webform_ui/webform_ui.libraries.yml
+index f8443abf4..a114c42ee 100644
+--- a/modules/webform_ui/webform_ui.libraries.yml
++++ b/modules/webform_ui/webform_ui.libraries.yml
+@@ -4,3 +4,8 @@ webform_ui:
+       css/webform_ui.module.css: {}
+   js:
+     js/webform_ui.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/drupalSettings
++    - core/once
+diff --git a/tests/src/Unit/WebformLibraryDependenciesTest.php b/tests/src/Unit/WebformLibraryDependenciesTest.php
+new file mode 100644
+index 000000000..d7d9deef0
+--- /dev/null
++++ b/tests/src/Unit/WebformLibraryDependenciesTest.php
+@@ -0,0 +1,124 @@
++<?php
++
++namespace Drupal\Tests\webform\Unit;
++
++use Drupal\Component\Serialization\Yaml;
++use Drupal\Tests\UnitTestCase;
++
++/**
++ * Tests that libraries declare the core libraries their scripts use.
++ *
++ * A script that is called with jQuery, Drupal, once or drupalSettings only
++ * works if those are loaded before it. Getting them through another library's
++ * dependencies relies on the current dependency graph and load order, which
++ * changed in Drupal 11.5, so every library must declare them itself.
++ *
++ * @group webform
++ *
++ * @see https://www.drupal.org/project/webform/issues/3640961
++ */
++class WebformLibraryDependenciesTest extends UnitTestCase {
++
++  /**
++   * The core library that provides each global a script can be called with.
++   *
++   * @var array
++   */
++  protected const GLOBALS = [
++    'jQuery' => 'core/jquery',
++    'Drupal' => 'core/drupal',
++    'drupalSettings' => 'core/drupalSettings',
++    'once' => 'core/once',
++    'Drupal.debounce' => 'core/drupal.debounce',
++    'tabbable' => 'core/tabbable',
++  ];
++
++  /**
++   * Tests that each library declares the core libraries its scripts use.
++   */
++  public function testLibraryDependencies(): void {
++    $root = dirname(__DIR__, 3);
++    $missing = [];
++    foreach ($this->getLibraryFiles($root) as $file) {
++      $extension = basename($file, '.libraries.yml');
++      $directory = dirname($file);
++      $libraries = Yaml::decode(file_get_contents($file)) ?: [];
++      foreach ($libraries as $name => $library) {
++        $dependencies = $library['dependencies'] ?? [];
++        foreach (array_keys($library['js'] ?? []) as $path) {
++          // Skip external scripts and scripts outside the extension.
++          if (str_starts_with($path, '/') || str_contains($path, '://')) {
++            continue;
++          }
++          $script = $directory . '/' . $path;
++          if (!is_file($script)) {
++            continue;
++          }
++          foreach ($this->getScriptGlobals(file_get_contents($script)) as $global) {
++            $dependency = static::GLOBALS[$global] ?? NULL;
++            if ($dependency && !in_array($dependency, $dependencies, TRUE)) {
++              $missing["$extension/$name"][$dependency] = $dependency;
++            }
++          }
++        }
++      }
++    }
++
++    $messages = [];
++    ksort($missing);
++    foreach ($missing as $library => $dependencies) {
++      $messages[] = $library . ': ' . implode(', ', $dependencies);
++    }
++    $this->assertSame([], $messages, "These libraries do not declare the core libraries their scripts are called with:\n" . implode("\n", $messages));
++  }
++
++  /**
++   * Gets the *.libraries.yml files of Webform and its submodules.
++   *
++   * @param string $root
++   *   The Webform module directory.
++   *
++   * @return string[]
++   *   The paths of the *.libraries.yml files.
++   */
++  protected function getLibraryFiles(string $root): array {
++    $files = [];
++    $iterator = new \RecursiveIteratorIterator(
++      new \RecursiveCallbackFilterIterator(
++        new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
++        fn (\SplFileInfo $file) => !in_array($file->getFilename(), ['.git', 'node_modules', 'vendor'], TRUE)
++      )
++    );
++    foreach ($iterator as $file) {
++      if (str_ends_with($file->getFilename(), '.libraries.yml')) {
++        $files[] = $file->getPathname();
++      }
++    }
++    sort($files);
++    return $files;
++  }
++
++  /**
++   * Gets the globals a script's closures are called with.
++   *
++   * @param string $script
++   *   The script's source, e.g. ending in '})(jQuery, Drupal, once);'.
++   *
++   * @return string[]
++   *   The globals, e.g. ['jQuery', 'Drupal', 'once'].
++   */
++  protected function getScriptGlobals(string $script): array {
++    preg_match_all('/\}\)\(([^()]*)\);/', $script, $matches);
++    $globals = [];
++    foreach ($matches[1] as $arguments) {
++      foreach (explode(',', $arguments) as $argument) {
++        $argument = trim($argument);
++        if ($argument !== '') {
++          $globals[$argument] = $argument;
++        }
++      }
++    }
++    return array_values($globals);
++  }
++
++}
+diff --git a/webform.libraries.yml b/webform.libraries.yml
+index ac30e45f2..26a94b431 100644
+--- a/webform.libraries.yml
++++ b/webform.libraries.yml
+@@ -9,6 +9,8 @@ webform.admin:
+   dependencies:
+     - core/jquery
+     - core/drupal
++    - core/once
++    - core/drupal.debounce
+     - webform/webform.form
+     - webform/webform.filter
+     - webform/webform.xss
+@@ -23,6 +25,7 @@ webform.filter:
+   dependencies:
+     - core/jquery
+     - core/drupal
++    - core/once
+     - core/drupal.announce
+     - core/drupal.debounce
+ 
+@@ -40,6 +43,10 @@ webform.admin.dialog:
+   js:
+     js/webform.admin.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
++    - core/drupal.debounce
+     - core/drupal.dialog.ajax
+     - webform/drupal.dialog
+     - webform/webform.ajax
+@@ -59,18 +66,27 @@ webform.admin.dropbutton:
+   js:
+     js/webform.admin.dropbutton.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.dropbutton
+ 
+ webform.admin.machine-name:
+   js:
+     js/webform.admin.machine-name.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.machine-name
+ 
+ webform.admin.off_canvas:
+   js:
+     js/webform.admin.off-canvas.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.debounce
+     - core/drupal.dialog.off_canvas
+ 
+@@ -86,6 +102,8 @@ webform.admin.tabledrag:
+   js:
+     js/webform.admin.tabledrag.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
+     - core/drupal.tabledrag
+ 
+ webform.admin.toolbar:
+@@ -134,6 +152,9 @@ webform.announce:
+ webform.behaviors:
+   js:
+     js/webform.behaviors.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
+ 
+ # Block.
+ 
+@@ -141,6 +162,8 @@ webform.block:
+   js:
+     js/webform.block.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
+     - webform/webform.element.codemirror.yaml
+     - webform/webform.element.select2
+ 
+@@ -182,6 +205,10 @@ webform.dialog:
+   js:
+     js/webform.dialog.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/drupalSettings
++    - core/once
+     - core/drupal.dialog.ajax
+     - webform/drupal.dialog
+ 
+@@ -189,6 +216,9 @@ drupal.dialog:
+   js:
+     js/webform.drupal.dialog.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/drupal.dialog
+     - core/tabbable
+ 
+@@ -200,6 +230,10 @@ webform.help:
+       css/webform.help.css: {}
+   js:
+     js/webform.help.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.help.support:
+   css:
+@@ -274,6 +308,9 @@ webform.states:
+   js:
+     js/webform.states.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - webform/webform.behaviors
+     - core/drupal.states
+ 
+@@ -472,6 +509,9 @@ webform.element.codemirror:
+   js:
+     js/webform.element.codemirror.js: { weight: -1 }
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - core/tabbable
+ 
+ webform.element.codemirror.text:
+@@ -521,6 +561,9 @@ webform.element.color:
+   js:
+     js/webform.element.color.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - webform/webform.element.inputmask
+ 
+ webform.element.composite:
+@@ -542,6 +585,7 @@ webform.element.computed:
+     js/webform.element.computed.js: {}
+   dependencies:
+     - core/jquery
++    - core/drupal
+     - core/once
+     - webform/webform.announce
+ 
+@@ -677,6 +721,9 @@ webform.element.likert:
+   css:
+     component:
+       css/webform.element.likert.css: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
+ 
+ webform.element.managed_file:
+   css:
+@@ -717,6 +764,10 @@ webform.element.multiple:
+       css/webform.element.multiple.css: {}
+   js:
+     js/webform.element.multiple.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.element.options:
+   css:
+@@ -724,6 +775,9 @@ webform.element.options:
+       css/webform.element.options.css: {}
+   js:
+     js/webform.element.options.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
+ 
+ webform.element.options.admin:
+   css:
+@@ -753,6 +807,10 @@ webform.element.range:
+       css/webform.element.range.css: {}
+   js:
+     js/webform.element.range.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.element.rating:
+   css:
+@@ -761,6 +819,9 @@ webform.element.rating:
+   js:
+     js/webform.element.rating.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+     - webform/libraries.jquery.rateit
+ 
+ webform.element.roles:
+@@ -803,7 +864,9 @@ webform.element.signature:
+   js:
+     js/webform.element.signature.js: {}
+   dependencies:
++    - core/jquery
+     - core/drupal
++    - core/once
+     - core/drupal.debounce
+     - webform/libraries.signature_pad
+ 
+@@ -815,6 +878,7 @@ webform.element.states:
+     js/webform.element.states.js: {}
+   dependencies:
+     - core/drupal
++    - core/drupalSettings
+     - core/drupal.autocomplete
+     - core/jquery
+     - core/once
+@@ -824,6 +888,7 @@ webform.element.telephone:
+     js/webform.element.telephone.js: {}
+   dependencies:
+     - core/drupal
++    - core/drupalSettings
+     - core/jquery
+     - core/once
+     - webform/libraries.jquery.intl-tel-input
+@@ -851,6 +916,10 @@ webform.element.text_format:
+       css/webform.element.text_format.css: {}
+   js:
+     js/webform.element.text_format.js: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.element.table:
+   css:
+@@ -863,6 +932,10 @@ webform.element.tableselect:
+   css:
+     component:
+       css/webform.element.tableselect.css: {}
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once
+ 
+ webform.element.tableselect_sort:
+   css:
+@@ -873,7 +946,9 @@ webform.element.time:
+   js:
+     js/webform.element.time.js: {}
+   dependencies:
++    - core/jquery
+     - core/drupal
++    - core/once
+     - webform/libraries.jquery.timepicker
+ 
+ webform.element.video_file:
+@@ -901,6 +976,8 @@ imce.input:
+   js:
+     js/webform.imce.js: {}
+   dependencies:
++    - core/jquery
++    - core/drupal
+     - imce/drupal.imce.input
+ 
+ 
+-- 
+GitLab
+
+
+From db27a692aef9fb413101b1392076f8f64ffebf61 Mon Sep 17 00:00:00 2001
+From: Fons Vandamme <fonsv@ndamme.be>
+Date: Sun, 13 Dec 2026 13:29:57 +0100
+Subject: [PATCH 2/2] Issue #3640961: Only scan Webform's own libraries, since
+ CI builds Drupal inside the module directory
+
+---
+ .../Unit/WebformLibraryDependenciesTest.php   | 27 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
+
+diff --git a/tests/src/Unit/WebformLibraryDependenciesTest.php b/tests/src/Unit/WebformLibraryDependenciesTest.php
+index d7d9deef0..5eaa3cf4b 100644
+--- a/tests/src/Unit/WebformLibraryDependenciesTest.php
++++ b/tests/src/Unit/WebformLibraryDependenciesTest.php
+@@ -82,16 +82,23 @@ class WebformLibraryDependenciesTest extends UnitTestCase {
+    *   The paths of the *.libraries.yml files.
+    */
+   protected function getLibraryFiles(string $root): array {
+-    $files = [];
+-    $iterator = new \RecursiveIteratorIterator(
+-      new \RecursiveCallbackFilterIterator(
+-        new \RecursiveDirectoryIterator($root, \FilesystemIterator::SKIP_DOTS),
+-        fn (\SplFileInfo $file) => !in_array($file->getFilename(), ['.git', 'node_modules', 'vendor'], TRUE)
+-      )
+-    );
+-    foreach ($iterator as $file) {
+-      if (str_ends_with($file->getFilename(), '.libraries.yml')) {
+-        $files[] = $file->getPathname();
++    // Only scan Webform's own directories: CI builds Drupal inside the
++    // module directory, and core ships invalid *.libraries.yml fixtures.
++    $files = glob($root . '/*.libraries.yml') ?: [];
++    foreach (['modules', 'tests'] as $directory) {
++      if (!is_dir("$root/$directory")) {
++        continue;
++      }
++      $iterator = new \RecursiveIteratorIterator(
++        new \RecursiveCallbackFilterIterator(
++          new \RecursiveDirectoryIterator("$root/$directory", \FilesystemIterator::SKIP_DOTS),
++          fn (\SplFileInfo $file) => $file->getFilename() !== 'node_modules'
++        )
++      );
++      foreach ($iterator as $file) {
++        if (str_ends_with($file->getFilename(), '.libraries.yml')) {
++          $files[] = $file->getPathname();
++        }
+       }
+     }
+     sort($files);
+-- 
+GitLab
+
