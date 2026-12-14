@@ -1,0 +1,12 @@
+diff --git a/src/Hook/FocalPointEntityHooks.php b/src/Hook/FocalPointEntityHooks.php
+--- a/src/Hook/FocalPointEntityHooks.php
++++ b/src/Hook/FocalPointEntityHooks.php
+@@ -76,7 +76,7 @@ class FocalPointEntityHooks {
+           }
+           if ($focal_point && $item->width && $item->height) {
+             [$x, $y] = explode(',', $focal_point);
+-            $this->focalPointManager->saveCropEntity($x, $y, $item->width, $item->height, $crop);
++            $this->focalPointManager->saveCropEntity((float) $x, (float) $y, (int) $item->width, (int) $item->height, $crop);
+           }
+         }
+       }

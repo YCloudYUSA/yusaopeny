@@ -1,0 +1,26 @@
+diff --git a/src/WebformEntityStorage.php b/src/WebformEntityStorage.php
+index 193007074..02f7966f8 100644
+--- a/src/WebformEntityStorage.php
++++ b/src/WebformEntityStorage.php
+@@ -49,13 +49,6 @@ class WebformEntityStorage extends ConfigEntityStorage implements WebformEntityS
+    */
+   protected $cacheBackend;
+ 
+-  /**
+-   * The language manager.
+-   *
+-   * @var \Drupal\Core\Language\LanguageManagerInterface
+-   */
+-  protected $languageManager;
+-
+   /**
+    * Associative array container total results for all webforms.
+    *
+@@ -73,7 +66,6 @@ class WebformEntityStorage extends ConfigEntityStorage implements WebformEntityS
+     $instance->entityTypeManager = $container->get('entity_type.manager');
+     $instance->fileSystem = $container->get('file_system');
+     $instance->cacheBackend = $container->get('cache.default');
+-    $instance->languageManager = $container->get('language_manager');
+     return $instance;
+   }
+ 

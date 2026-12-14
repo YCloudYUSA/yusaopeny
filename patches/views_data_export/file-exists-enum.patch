@@ -1,0 +1,31 @@
+--- a/src/Drush/Commands/ViewsDataExportCommands.php
++++ b/src/Drush/Commands/ViewsDataExportCommands.php
+@@ -156,7 +156,7 @@
+         }
+         else {
+           // @phpstan-ignore-next-line
+-          $this->fileSystem->saveData($result->getContent(), $options['output-file'], $options['force'] ? FileSystemInterface::EXISTS_REPLACE : FileSystemInterface::EXISTS_ERROR);
++          $this->fileSystem->saveData($result->getContent(), $options['output-file'], $options['force'] ? \Drupal\Core\File\FileExists::Replace : \Drupal\Core\File\FileExists::Error);
+         }
+ 
+         $this->logger()->success(dt('Data export additionally saved to @output_file', ['@output_file' => realpath($options['output-file'])]));
+@@ -181,7 +181,7 @@
+           }
+           else {
+             // @phpstan-ignore-next-line
+-            $this->fileSystem->copy($result[0]['vde_file'], $options['output-file'], $options['force'] ? FileSystemInterface::EXISTS_REPLACE : FileSystemInterface::EXISTS_ERROR);
++            $this->fileSystem->copy($result[0]['vde_file'], $options['output-file'], $options['force'] ? \Drupal\Core\File\FileExists::Replace : \Drupal\Core\File\FileExists::Error);
+           }
+ 
+           $this->logger()->success(dt('Data export additionally saved to @output_file', ['@output_file' => realpath($options['output-file'])]));
+--- a/src/Plugin/views/display/DataExport.php
++++ b/src/Plugin/views/display/DataExport.php
+@@ -1071,7 +1071,7 @@
+     }
+     else {
+       // @phpstan-ignore-next-line
+-      $file = \Drupal::service('file.repository')->writeData('', $destination, FileSystemInterface::EXISTS_REPLACE);
++      $file = \Drupal::service('file.repository')->writeData('', $destination, \Drupal\Core\File\FileExists::Replace);
+     }
+ 
+     $file->setTemporary();

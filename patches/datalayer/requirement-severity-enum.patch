@@ -1,0 +1,21 @@
+diff --git a/datalayer.install b/datalayer.install
+index e9d110b..7dae7e1 100644
+--- a/datalayer.install
++++ b/datalayer.install
+@@ -5,6 +5,7 @@
+  * Install, update and uninstall functions for the datalayer module.
+  */
+ 
++use Drupal\Core\Extension\Requirement\RequirementSeverity;
+ use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+ 
+ /**
+@@ -24,7 +25,7 @@ function datalayer_requirements($phase) {
+       // The library is optional, and the module will work fine withotu it,
+       // hower if you want to install it you can and it'll get loaded
+       // automatically.
+-      'severity' => (class_exists('\\Drupal\\Core\\Extension\\Requirement\\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::OK : REQUIREMENT_OK),
++      'severity' => RequirementSeverity::OK,
+     ];
+   }
+ 

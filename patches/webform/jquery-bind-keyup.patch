@@ -1,0 +1,35 @@
+diff --git a/js/webform.admin.js b/js/webform.admin.js
+index 476493f03..230d57f0a 100644
+--- a/js/webform.admin.js
++++ b/js/webform.admin.js
+@@ -20,7 +20,7 @@
+           }
+ 
+           // From: http://stackoverflow.com/questions/5366068/jquery-ui-autocomplete-submit-onclick-result
+-          $(this).bind('autocompleteselect', function (event, ui) {
++          $(this).on('autocompleteselect', function (event, ui) {
+             if (ui.item) {
+               $(this).val(ui.item.value);
+               $(this.form).trigger('submit');
+diff --git a/js/webform.filter.js b/js/webform.filter.js
+index 203e3e37c..d4ba233dc 100644
+--- a/js/webform.filter.js
++++ b/js/webform.filter.js
+@@ -52,7 +52,7 @@
+           $input
+             .attr('autocomplete', off)
+             .on('keyup', debounce(filterElementList, 200))
+-            .keyup();
++            .trigger('keyup');
+ 
+           $reset.on('click', resetFilter);
+ 
+@@ -69,7 +69,7 @@
+          *   The jQuery event for the keyup event that triggered the filter.
+          */
+         function resetFilter(e) {
+-          $input.val('').keyup();
++          $input.val('').trigger('keyup');
+           $input.trigger('focus');
+         }
+ 

@@ -1,0 +1,13 @@
+diff --git a/src/Plugin/Field/FieldType/SmartDateItem.php b/src/Plugin/Field/FieldType/SmartDateItem.php
+index 152a602..692edce 100644
+--- a/src/Plugin/Field/FieldType/SmartDateItem.php
++++ b/src/Plugin/Field/FieldType/SmartDateItem.php
+@@ -108,7 +108,7 @@ class SmartDateItem extends TimestampItem {
+       ->setRequired(FALSE)
+       // @todo Define this via an options provider once
+       // https://www.drupal.org/node/2329937 is completed.
+-      ->addConstraint('AllowedValues', $timezones);
++      ->addConstraint('AllowedValues', ['choices' => $timezones]);
+ 
+     return $properties;
+   }

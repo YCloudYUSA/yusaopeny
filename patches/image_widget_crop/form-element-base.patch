@@ -1,0 +1,22 @@
+diff --git a/src/Element/ImageCrop.php b/src/Element/ImageCrop.php
+index b93a457..29272b6 100644
+--- a/src/Element/ImageCrop.php
++++ b/src/Element/ImageCrop.php
+@@ -5,7 +5,7 @@ namespace Drupal\image_widget_crop\Element;
+ use Drupal\Component\Utility\DeprecationHelper;
+ use Drupal\file\Element\ManagedFile;
+ use Drupal\Component\Serialization\Json;
+-use Drupal\Core\Render\Element\FormElement;
++use Drupal\Core\Render\Element\FormElementBase;
+ use Drupal\Core\Form\FormStateInterface;
+ use Drupal\Core\StringTranslation\TranslatableMarkup;
+ use Drupal\crop\Entity\Crop;
+@@ -18,7 +18,7 @@ use Drupal\file_entity\Entity\FileEntity;
+  *
+  * @FormElement("image_crop")
+  */
+-class ImageCrop extends FormElement {
++class ImageCrop extends FormElementBase {
+ 
+   /**
+    * {@inheritdoc}

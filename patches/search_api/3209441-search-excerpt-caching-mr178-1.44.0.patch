@@ -1,0 +1,190 @@
+diff --git a/src/Hook/SearchApiHooks.php b/src/Hook/SearchApiHooks.php
+index c7ce46e0c2ea13a020811c599f3aed41367281ea..524fa14ae159c172b832558117ce8830bbb504bf 100644
+--- a/src/Hook/SearchApiHooks.php
++++ b/src/Hook/SearchApiHooks.php
+@@ -644,16 +644,20 @@ class SearchApiHooks {
+   #[Hook('entity_view')]
+   public function entityView(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, $view_mode): void {
+     $excerpt_component = $display->getComponent('search_api_excerpt');
+-    if ($excerpt_component !== NULL && isset($build['#search_api_excerpt'])) {
++    if ($excerpt_component !== NULL) {
++      $excerpt = $build['#search_api_excerpt'] ?? '';
++      $has_excerpt = strlen($excerpt) > 0;
+       $build['search_api_excerpt'] = [
+         '#theme' => 'search_api_excerpt',
+         '#excerpt' => [
+           '#type' => 'markup',
+-          '#markup' => $build['#search_api_excerpt'],
++          '#markup' => $excerpt,
+         ],
+         '#cache' => [
+-          'contexts' => ['url.query_args'],
++          'contexts' => ['url'],
++          'tags' => ['search_api_index_list'],
+         ],
++        '#access' => $has_excerpt,
+       ];
+     }
+   }
+diff --git a/src/Plugin/views/ResultRow.php b/src/Plugin/views/ResultRow.php
+index 6d6e1d08d916c7d644b557353783068cb0675bd9..27b85992aad14bab09291d1c135ceec25c7e47ff 100644
+--- a/src/Plugin/views/ResultRow.php
++++ b/src/Plugin/views/ResultRow.php
+@@ -85,8 +85,16 @@ class ResultRow extends ViewsResultRow {
+    */
+   public function __isset($name) {
+     $properties = get_object_vars($this);
+-    return isset($properties[$name])
+-      || (isset(static::LAZY_LOAD_PROPERTIES[$name]) && $this->_item);
++    if (array_key_exists($name, $properties)) {
++      return $properties[$name] !== NULL;
++    }
++    elseif (isset(static::LAZY_LOAD_PROPERTIES[$name]) && $this->_item) {
++      $method = static::LAZY_LOAD_PROPERTIES[$name];
++      return $this->_item->$method() !== NULL;
++    }
++    else {
++      return FALSE;
++    }
+   }
+ 
+   /**
+diff --git a/src/Plugin/views/cache/SearchApiCachePluginTrait.php b/src/Plugin/views/cache/SearchApiCachePluginTrait.php
+index 8e7c72b30ff2f8af1111b3ec31847b1c1d59f6d6..5c77ec5bb333386f3569a4800cb9592fa440ef8c 100644
+--- a/src/Plugin/views/cache/SearchApiCachePluginTrait.php
++++ b/src/Plugin/views/cache/SearchApiCachePluginTrait.php
+@@ -9,9 +9,12 @@ use Drupal\Core\Cache\CacheBackendInterface;
+ use Drupal\Core\Cache\Context\CacheContextsManager;
+ use Drupal\Core\Cache\VariationCache;
+ use Drupal\Core\Cache\VariationCacheInterface;
++use Drupal\Core\Entity\EntityInterface;
++use Drupal\Core\TypedData\ComplexDataInterface;
+ use Drupal\search_api\Plugin\views\query\SearchApiQuery;
+ use Drupal\search_api\SearchApiException;
+ use Drupal\search_api\Utility\QueryHelperInterface;
++use Drupal\views\ResultRow;
+ 
+ /**
+  * Provides a trait to use in Views cache plugins for Search API queries.
+@@ -280,6 +283,58 @@ trait SearchApiCachePluginTrait {
+     );
+   }
+ 
++  /**
++   * Returns a unique identifier for the specified row.
++   *
++   * @param \Drupal\views\ResultRow $row
++   *   A result row.
++   *
++   * @return string
++   *   The row identifier.
++   *
++   * @see \Drupal\views\Plugin\views\cache\CachePluginBase::getRowId()
++   */
++  public function getRowId(ResultRow $row) {
++    // Here we compute a unique identifier for the row by computing the hash of
++    // its data. We exclude the current index, since the same row could have a
++    // different result index depending on the user permissions. We exclude also
++    // entity data, since serializing entity objects is very expensive.
++    $excluded = [
++      'index',
++      '_entity',
++      '_relationship_entities',
++      '_item',
++      '_object',
++      '_relationship_objects',
++    ];
++    $row_data = array_diff_key((array) $row, array_flip($excluded));
++    foreach ($row_data as $key => $value) {
++      if (str_ends_with($key, '/_object')
++        || $value instanceof EntityInterface
++        || $value instanceof ComplexDataInterface) {
++        unset($row_data[$key]);
++      }
++    }
++    // Include the excerpt in the cache ID. It's a lazy loaded property so it
++    // might not be included otherwise.
++    $row_data['search_api_excerpt'] = $row->search_api_excerpt;
++
++    // Include row cache tags since those contain important metadata about the
++    // row.
++    $cache_tags = $this->getRowCacheTags($row);
++    sort($cache_tags);
++    $row_data[':cache_tags'] = $cache_tags;
++
++    // Include all fields included in this Views execution. This ensures that we
++    // get a unique identifier taking field handler access into account: users
++    // that have access to different sets of fields will get different row
++    // identifiers.
++    $row_data[':fields'] = array_keys($this->view->field);
++
++    // Finally we compute a hash of row data and return it as row identifier.
++    return hash('sha256', serialize($row_data));
++  }
++
+   /**
+    * Retrieves the view to which this plugin belongs.
+    *
+diff --git a/src/Plugin/views/cache/SearchApiTagCache.php b/src/Plugin/views/cache/SearchApiTagCache.php
+index 5f0f1e7a171614672ac4839220120434a9a35ce9..884346ff1fbb3638c5ca88fee76062fcb95a6bc0 100644
+--- a/src/Plugin/views/cache/SearchApiTagCache.php
++++ b/src/Plugin/views/cache/SearchApiTagCache.php
+@@ -74,13 +74,6 @@ class SearchApiTagCache extends Tag {
+     return $this;
+   }
+ 
+-  /**
+-   * {@inheritdoc}
+-   */
+-  public function getRowId(ResultRow $row) {
+-    return $row->search_api_id;
+-  }
+-
+   /**
+    * {@inheritdoc}
+    */
+diff --git a/src/Plugin/views/cache/SearchApiTimeTagCache.php b/src/Plugin/views/cache/SearchApiTimeTagCache.php
+index 24494da56d9ecd19e994eeecc1d5e8d052cc40fa..4f1ab802ab5ea7ec4ff801b4c28116f887fbe72a 100644
+--- a/src/Plugin/views/cache/SearchApiTimeTagCache.php
++++ b/src/Plugin/views/cache/SearchApiTimeTagCache.php
+@@ -6,7 +6,7 @@ use Drupal\Core\Cache\Cache;
+ use Drupal\Core\Entity\EntityInterface;
+ use Drupal\Core\StringTranslation\TranslatableMarkup;
+ use Drupal\views\Attribute\ViewsCache;
+-use Drupal\views\Plugin\views\cache\Time;
++use Drupal\views\Plugin\views\cache\CachePluginBase;
+ use Drupal\views\ResultRow;
+ 
+ /**
+@@ -17,7 +17,14 @@ use Drupal\views\ResultRow;
+   title: new TranslatableMarkup('Search API (time and tag-based)'),
+   help: new TranslatableMarkup('Cache results for a predefined time period or until the associated cache tags are invalidated.'),
+ )]
+-class SearchApiTimeTagCache extends Time {
++class SearchApiTimeTagCache extends SearchApiTimeCache {
++
++  /**
++   * {@inheritdoc}
++   */
++  public function getCacheTags(): array {
++    return CachePluginBase::getCacheTags();
++  }
+ 
+   /**
+    * {@inheritdoc}
+diff --git a/src/Plugin/views/row/SearchApiRow.php b/src/Plugin/views/row/SearchApiRow.php
+index 9a609e719181398f80b556038525039bc15b4728..205b3b17cc7cdcaa4af4cc18a32d1b4b4ff9ebe8 100644
+--- a/src/Plugin/views/row/SearchApiRow.php
++++ b/src/Plugin/views/row/SearchApiRow.php
+@@ -251,6 +251,11 @@ class SearchApiRow extends RowPluginBase {
+       // Add the excerpt to the render array to allow adding it to view modes.
+       if (isset($row->search_api_excerpt)) {
+         $build['#search_api_excerpt'] = $row->search_api_excerpt;
++        if (isset($build['#cache']['keys'])) {
++          $build['#cache']['keys'][] = 'search_api_excerpt';
++          $key = strlen($row->search_api_excerpt) > 0 ? md5($row->search_api_excerpt) : 'none';
++          $build['#cache']['keys'][] = $key;
++        }
+       }
+ 
+       return $build;

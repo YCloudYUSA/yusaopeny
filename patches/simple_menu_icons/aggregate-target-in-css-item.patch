@@ -1,0 +1,11 @@
+--- a/simple_menu_icons.module
++++ b/simple_menu_icons.module
+@@ -200,6 +200,8 @@ function simple_menu_icons_css_alter(&$css, AttachedAssetsInterface $assets) {
+         'media' => 'all',
+         'version' => -1,
+         'preprocess' => TRUE,
++        // Core 12 reads this key of every file item when it groups CSS.
++        'aggregate_target' => ['js' => FALSE, 'css' => FALSE],
+         'browsers' => [
+           'IE' => TRUE,
+           '!IE' => TRUE,

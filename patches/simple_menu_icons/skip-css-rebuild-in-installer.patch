@@ -1,0 +1,23 @@
+diff --git a/simple_menu_icons.module b/simple_menu_icons.module
+--- a/simple_menu_icons.module
++++ b/simple_menu_icons.module
+@@ -9,6 +9,7 @@
+ use Drupal\Core\File\FileExists;
+ use Drupal\Core\File\FileSystemInterface;
+ use Drupal\Core\Form\FormStateInterface;
++use Drupal\Core\Installer\InstallerKernel;
+ use Drupal\file\Entity\File;
+ 
+ // Do not use the public://css path to store it's serviceable by core for aggregated CSS
+@@ -172,6 +173,11 @@
+  * Implements hook_rebuild().
+  */
+ function simple_menu_icons_rebuild() {
++  // The installer's theme registry knows the hooks of system only, so the CSS
++  // template cannot be rendered and an empty file would be saved.
++  if (InstallerKernel::installationAttempted()) {
++    return;
++  }
+   simple_menu_icons_css_generate();
+ }
+ 

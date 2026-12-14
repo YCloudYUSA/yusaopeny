@@ -1,0 +1,21 @@
+--- a/entity_clone.info.yml
++++ b/entity_clone.info.yml
+@@ -1,6 +1,6 @@
+ name: Entity Clone
+ description: Add a clone action for all entities
+-core_version_requirement: ^10.3 || ^11
++core_version_requirement: ^10.3 || ^11 || ^12
+ type: module
+ configure: entity_clone.settings
+ package: 'Entity Clone'
+--- a/modules/entity_clone_extras/entity_clone_extras.info.yml
++++ b/modules/entity_clone_extras/entity_clone_extras.info.yml
+@@ -1,7 +1,7 @@
+ name: 'Entity Clone Extras'
+ type: module
+ description: 'Allow for bundle-level permissions for Node (and Media) entity types'
+-core_version_requirement: ^10.3 || ^11
++core_version_requirement: ^10.3 || ^11 || ^12
+ package: 'Entity Clone'
+ dependencies:
+   - drupal:entity_clone

@@ -1,0 +1,12 @@
+diff --git a/bootstrap_layout_builder.libraries.yml b/bootstrap_layout_builder.libraries.yml
+index eb989d1..291a41b 100644
+--- a/bootstrap_layout_builder.libraries.yml
++++ b/bootstrap_layout_builder.libraries.yml
+@@ -5,3 +5,7 @@ layout_builder_form_style:
+       css/layout-tab-styles.css: { }
+   js:
+     js/layout-tab-scripts.js: { }
++  dependencies:
++    - core/jquery
++    - core/drupal
++    - core/once

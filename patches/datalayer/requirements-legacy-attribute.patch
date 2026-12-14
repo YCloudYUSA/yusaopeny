@@ -1,0 +1,58 @@
+diff --git a/datalayer.install b/datalayer.install
+index d0ddd0d..e9d110b 100644
+--- a/datalayer.install
++++ b/datalayer.install
+@@ -5,9 +5,12 @@
+  * Install, update and uninstall functions for the datalayer module.
+  */
+ 
++use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
++
+ /**
+  * Implements hook_requirements().
+  */
++#[LegacyRequirementsHook]
+ function datalayer_requirements($phase) {
+   $requirements = [];
+   if ($phase == 'runtime') {
+diff --git a/src/Hook/DatalayerRequirementsHooks.php b/src/Hook/DatalayerRequirementsHooks.php
+new file mode 100644
+index 0000000..b75e109
+--- /dev/null
++++ b/src/Hook/DatalayerRequirementsHooks.php
+@@ -0,0 +1,35 @@
++<?php
++
++namespace Drupal\datalayer\Hook;
++
++use Drupal\Core\Extension\ModuleHandlerInterface;
++use Drupal\Core\Hook\Attribute\Hook;
++
++/**
++ * Requirement hooks of the dataLayer module.
++ *
++ * Core 11.3 and later do not call the procedural hook_requirements() that has
++ * the #[LegacyRequirementsHook] attribute, so this method calls it.
++ */
++class DatalayerRequirementsHooks {
++
++  /**
++   * Constructs a DatalayerRequirementsHooks object.
++   *
++   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
++   *   The module handler.
++   */
++  public function __construct(
++    protected ModuleHandlerInterface $moduleHandler,
++  ) {}
++
++  /**
++   * Implements hook_runtime_requirements().
++   */
++  #[Hook('runtime_requirements')]
++  public function runtimeRequirements(): array {
++    $this->moduleHandler->loadInclude('datalayer', 'install');
++    return datalayer_requirements('runtime');
++  }
++
++}

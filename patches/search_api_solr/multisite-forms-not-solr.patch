@@ -1,0 +1,69 @@
+diff --git a/src/Form/IndexSolrMultisiteCloneForm.php b/src/Form/IndexSolrMultisiteCloneForm.php
+--- a/src/Form/IndexSolrMultisiteCloneForm.php
++++ b/src/Form/IndexSolrMultisiteCloneForm.php
+@@ -20,6 +20,9 @@
+    * @throws \Drupal\search_api\SearchApiException
+    */
+   public function form(array $form, FormStateInterface $form_state) {
++    if (!$this->isSolrIndex()) {
++      return $this->buildNotSolrForm($form);
++    }
+     /** @var \Drupal\search_api\IndexInterface $index */
+     $index = $this->entity;
+     $target_index = '';
+@@ -91,6 +94,42 @@
+   }
+ 
+   /**
++   * Tells whether the index is on a server with a Solr backend.
++   *
++   * The multisite forms are linked only for such indexes, but their routes
++   * answer any index, so an address typed for another one reaches them.
++   *
++   * @return bool
++   *   TRUE when the index is on a Solr server.
++   */
++  protected function isSolrIndex(): bool {
++    return $this->entity->isServerEnabled() && $this->entity->getServerInstance()->getBackend() instanceof SolrBackendInterface;
++  }
++
++  /**
++   * Builds the page shown for an index that is not on a Solr server.
++   *
++   * @param array $form
++   *   The form.
++   *
++   * @return array
++   *   The form with a message and no fields.
++   */
++  protected function buildNotSolrForm(array $form): array {
++    $form['not_solr'] = [
++      '#markup' => $this->t('The multisite forms apply to search indexes on a Solr server only. %label is not on one.', ['%label' => $this->entity->label()]),
++    ];
++    return $form;
++  }
++
++  /**
++   * {@inheritdoc}
++   */
++  public function actions(array $form, FormStateInterface $form_state) {
++    return $this->isSolrIndex() ? parent::actions($form, $form_state) : [];
++  }
++
++  /**
+    * {@inheritdoc}
+    *
+    * @throws \ReflectionException
+diff --git a/src/Form/IndexSolrMultisiteUpdateForm.php b/src/Form/IndexSolrMultisiteUpdateForm.php
+--- a/src/Form/IndexSolrMultisiteUpdateForm.php
++++ b/src/Form/IndexSolrMultisiteUpdateForm.php
+@@ -18,6 +18,9 @@
+    * @throws \Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException
+    */
+   public function form(array $form, FormStateInterface $form_state) {
++    if (!$this->isSolrIndex()) {
++      return $this->buildNotSolrForm($form);
++    }
+     $target_index_prefixed = '';
+ 
+     // If the form is being rebuilt, rebuild the entity with the current form

@@ -1,0 +1,11 @@
+--- a/csv_serialization.install
++++ b/csv_serialization.install
+@@ -19,7 +19,7 @@
+     if (!class_exists(Writer::class)) {
+       $requirements['league_csv'] = [
+         'description' => t('CSV Serialization requires the League\Csv library.'),
+-        'severity' => REQUIREMENT_ERROR,
++        'severity' => \Drupal\Core\Extension\Requirement\RequirementSeverity::Error,
+       ];
+     }
+   }
