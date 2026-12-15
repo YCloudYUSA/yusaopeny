@@ -233,26 +233,99 @@
     },
     "patches": {
       "drupal/ckeditor5_premium_features": {
-        "Issue #3630275: Replace Request::get() in the installer controller (merge request 55, 2.0.x, what 2.0.0-beta2 still lacks)": "patches/ckeditor5_premium_features/3630275-replace-request-get-mr55-2.0.0-beta2.patch"
+        "Issue #3630275: Replace Request::get() in the installer controller (merge request 55, 2.0.x, what 2.0.0-beta2 still lacks)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/ckeditor5_premium_features/3630275-replace-request-get-mr55-2.0.0-beta2.patch"
       },
       "drupal/fontyourface": {
         "Issue #3630630: Font display hook runs after the provider submodules, so no font stylesheet is attached": "https://git.drupalcode.org/project/fontyourface/-/merge_requests/20.diff"
       },
       "drupal/plugin": {
-        "2647312 - Use SubFormState in plugin selectors": "https://www.drupal.org/files/issues/2024-05-14/2647312-38-use-subformstate.patch"
+        "2647312 - Use SubFormState in plugin selectors": "https://www.drupal.org/files/issues/2024-05-14/2647312-38-use-subformstate.patch",
+        "Take the provider label from the extension.list.module service in the plugin list controller, because core 12 removed ModuleHandler::getName() (/admin/structure/plugin returned 500)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/plugin/list-module-name.patch"
       },
       "drupal/inline_entity_form": {
-        "Issue #2581223: Support for configuration entities": "patches/inline_entity_form/2581223-support-for-configuration-entities-rebased-3.1.0.patch"
+        "Issue #2581223: Support for configuration entities": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/inline_entity_form/2581223-support-for-configuration-entities-rebased-3.1.0.patch"
       },
       "drupal/core": {
         "D12 beta1: ConstraintManager::create() scalar-option regression (ValidKeys '<infer>')": "https://gist.githubusercontent.com/podarok/21921364e297e865084d4249938d547b/raw/constraint-manager-validkeys-scalar-fix.patch",
-        "Issue #3574003: Properly include install files for install hook_requirements": "https://git.drupalcode.org/project/drupal/-/merge_requests/14802.diff"
+        "Issue #3574003: Properly include install files for install hook_requirements": "https://git.drupalcode.org/project/drupal/-/merge_requests/14802.diff",
+        "Set the open property of a vertical tab's details element with prop() instead of attr(), so jQuery 4 does not warn that the boolean attribute is not set to its lowercased name": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/drupal/core/vertical-tabs-open-prop.patch"
       },
       "solarium/solarium": {
         "PHP 8.5 null array key in convertToKeyValueArray (no upstream fix)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/1b0cff304f5eea1664d9d47c379eaa87089842a3/patches/solarium/null-key-array-key-exists.patch"
       },
       "drupal/video": {
         "Issue #3508999: PHP 8.4 implicit nullable \\SplString in VideoRemoteStreamWrapper::basePath()": "https://git.drupalcode.org/project/video/-/merge_requests/31.diff"
+      },
+      "drupal/addtoany": {
+        "Register the change handler of the icon size radio buttons with .on('change', ...): the .change() shorthand is removed from jQuery 4 and only jQuery Migrate keeps it, which logs a warning on /admin/config/services/addtoany": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/addtoany/jquery-change-shorthand.patch"
+      },
+      "drupal/bootstrap_layout_builder": {
+        "Declare core/jquery, core/drupal and core/once for the library of the layout tab script, which uses jQuery, Drupal and once without declaring them, so the script is not output before them on core 12 (a console error on the Layout Builder form)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/bootstrap_layout_builder/library-dependencies.patch"
+      },
+      "drupal/csv_serialization": {
+        "Use RequirementSeverity::Error in csv_serialization_requirements() where core 12 no longer defines REQUIREMENT_ERROR (fatal when the League CSV library is missing)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/csv_serialization/requirement-severity-enum.patch"
+      },
+      "drupal/datalayer": {
+        "Mark datalayer_requirements() with #[LegacyRequirementsHook] and call it from a runtime requirements hook class, so drush en of any module does not stop with Class \"datalayer_requirements\" does not exist": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/datalayer/requirements-legacy-attribute.patch",
+        "Use RequirementSeverity::OK in datalayer_requirements() where core 12 no longer defines REQUIREMENT_OK (the merge request keeps it in the false branch of a class_exists() guard)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/datalayer/requirement-severity-enum.patch"
+      },
+      "drupal/entity_clone": {
+        "Add ^12 to core_version_requirement of entity_clone and entity_clone_extras, which the merge request branch still limits to ^10.3 || ^11, so core 12 does not refuse to install them": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/entity_clone/admit-core-12.patch"
+      },
+      "drupal/focal_point": {
+        "Declare core/once for the drupal.focal_point library, whose script calls once() without declaring it, so the script is not output before once on core 12": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/focal_point/library-once-dependency.patch",
+        "Issue #3634508: Cast the focal point and the image size to the types that FocalPointManager::saveCropEntity() declares, so the strict_types call in FocalPointEntityHooks does not throw a TypeError on every image save": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/focal_point/cast-crop-arguments.patch"
+      },
+      "drupal/geolocation": {
+        "Take the RequirementSeverity enum in the hook_requirements() of the submodule .install files where core 12 no longer defines REQUIREMENT_OK, REQUIREMENT_WARNING and REQUIREMENT_ERROR, and mark geolocation_google_maps_requirements() with #[LegacyRequirementsHook], so /admin/reports/status answers and drush en of any module does not stop with Class \"geolocation_google_maps_requirements\" does not exist": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/geolocation/requirements-severity-and-legacy-attribute.patch"
+      },
+      "drupal/image_widget_crop": {
+        "Add ^12 to core_version_requirement of image_widget_crop and image_widget_crop_examples, which the merge request branch still limits to ^9.5 || ^10 || ^11, so core 12 does not refuse to install them": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/image_widget_crop/admit-core-12.patch",
+        "Extend FormElementBase instead of FormElement in the image_crop element, because core 12 no longer ships Drupal\\Core\\Render\\Element\\FormElement (the class stopped loading)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/image_widget_crop/form-element-base.patch",
+        "Mark image_widget_crop_requirements() with #[LegacyRequirementsHook] and call it from a runtime requirements hook class, so drush en of any module does not stop with Class \"image_widget_crop_requirements\" does not exist": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/image_widget_crop/requirements-legacy-attribute.patch"
+      },
+      "drupal/layout_builder_blocks": {
+        "Add ^12 to core_version_requirement of layout_builder_blocks, which the project update bot merge request branch still limits to ^9.3 || ^10 || ^11, so core 12 does not refuse to install it": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/layout_builder_blocks/admit-core-12.patch",
+        "Declare core/jquery and core/drupal for the content_tab library, whose script uses jQuery and Drupal without declaring them, so the script is not output before them on core 12": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/layout_builder_blocks/library-dependencies.patch"
+      },
+      "drupal/layout_builder_restrictions": {
+        "Answer the allowed-blocks form opened without a display in the query string with a message, not a fatal error": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/layout_builder_restrictions/allowed-blocks-without-display.patch"
+      },
+      "drupal/metatag": {
+        "Mark metatag_requirements() with #[LegacyRequirementsHook] and call it from a runtime requirements hook, so drush en of any module does not stop with Class \"metatag_requirements\" does not exist": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/metatag/requirements-legacy-attribute.patch"
+      },
+      "drupal/scheduler": {
+        "Add ^12 to core_version_requirement of scheduler and scheduler_rules_integration, which the merge request branch still limits to ^10.2 || ^11 and ^9 || ^10 || ^11, so core 12 does not refuse to install them": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/scheduler/admit-core-12.patch"
+      },
+      "drupal/schema_metatag": {
+        "Add the SchemaPropertyType attribute class and pass it to the plugin manager, so drush si does not stop with PropertyTypeManager only supports annotation-based discovery on core 12 (the plugin classes keep their annotations, which core 12 still reads while the annotation class is given)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/schema_metatag/property-type-attribute.patch"
+      },
+      "drupal/search_api": {
+        "#3209441 Excerpt fields are not rendered for anonymous users (merge request 178, applies on search_api 1.44.0; includes the fix of #3284807)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/search_api/3209441-search-excerpt-caching-mr178-1.44.0.patch"
+      },
+      "drupal/search_api_solr": {
+        "Mark search_api_solr_requirements() with #[LegacyRequirementsHook] and call it from runtime and install requirements classes, so drush en of any module does not stop with Class \"search_api_solr_requirements\" does not exist": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/search_api_solr/requirements-legacy-attribute.patch",
+        "Answer the multisite clone and update forms of an index that is not on a Solr server with a message, not a fatal error": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/search_api_solr/multisite-forms-not-solr.patch"
+      },
+      "drupal/simple_menu_icons": {
+        "Save no menu icons CSS while the site is being installed, where the theme registry cannot render the template and an empty file was saved": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/simple_menu_icons/skip-css-rebuild-in-installer.patch",
+        "Add the aggregate_target key to the CSS item of hook_css_alter(), which core 12 reads for every file item when it groups CSS (Undefined array key \"aggregate_target\" on every page with CSS aggregation)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/simple_menu_icons/aggregate-target-in-css-item.patch"
+      },
+      "drupal/smart_date": {
+        "Pass the timezone list of SmartDateItem under the choices key of the AllowedValues constraint, which core 12 requires to be an associative array (Event validation threw InvalidArgumentException and the Event add form answered 500)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/smart_date/allowed-values-choices.patch",
+        "Mark smart_date_recur_requirements() with #[LegacyRequirementsHook] and call it from a runtime and update requirements hook class and an install requirements class, so drush en of any module does not stop with Class \"smart_date_recur_requirements\" does not exist": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/smart_date/requirements-legacy-attribute.patch"
+      },
+      "drupal/svg_image": {
+        "Call Config::save() without the trusted-data argument in svg_image_uninstall(), which saves with save(TRUE), which core 12 no longer takes": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/svg_image/save-without-trusted-data-arg.patch"
+      },
+      "drupal/views_data_export": {
+        "Add ^12 to core_version_requirement of views_data_export, which the merge request branch (plugin attributes) still limits to ^9 || ^10 || ^11, so core 12 does not refuse to install it": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/views_data_export/admit-core-12.patch",
+        "Replace FileSystemInterface::EXISTS_REPLACE and EXISTS_ERROR with the FileExists enum in the export display and the drush command, because core 12 no longer defines the constants": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/views_data_export/file-exists-enum.patch"
+      },
+      "drupal/webform": {
+        "Remove the languageManager property redeclared without a type in the entity storage, because since core 12.0.0-rc1 ConfigEntityStorage has a typed promoted property of that name and the class stops loading": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/webform/entity-storage-language-manager.patch",
+        "Declare core/drupal for the likert and imce.input libraries, whose scripts use Drupal without declaring it, and take select2 4.2.0, which has no jQuery.isArray() call that jQuery 4 removed (jQuery Migrate 4 warns on the webform settings page)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/webform/libraries.patch",
+        "Call .on('autocompleteselect', ...) and .trigger('keyup') instead of the bind() and keyup() shorthands that jQuery 4 deprecates (warnings on /admin/structure/webform)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/webform/jquery-bind-keyup.patch"
       }
     }
   },

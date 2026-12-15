@@ -1,0 +1,107 @@
+diff --git a/modules/smart_date_recur/smart_date_recur.install b/modules/smart_date_recur/smart_date_recur.install
+index e0fb0b8..dfeb789 100644
+--- a/modules/smart_date_recur/smart_date_recur.install
++++ b/modules/smart_date_recur/smart_date_recur.install
+@@ -10,10 +10,12 @@ declare(strict_types=1);
+ use Drupal\Component\Utility\DeprecationHelper;
+ use Drupal\Core\Extension\Requirement\RequirementSeverity;
+ use Drupal\Core\Field\BaseFieldDefinition;
++use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+ 
+ /**
+  * Implements hook_requirements().
+  */
++#[LegacyRequirementsHook]
+ function smart_date_recur_requirements($phase) {
+   $requirements = [];
+ 
+diff --git a/modules/smart_date_recur/src/Hook/SmartDateRecurRequirementsHooks.php b/modules/smart_date_recur/src/Hook/SmartDateRecurRequirementsHooks.php
+new file mode 100644
+index 0000000..e3dad65
+--- /dev/null
++++ b/modules/smart_date_recur/src/Hook/SmartDateRecurRequirementsHooks.php
+@@ -0,0 +1,56 @@
++<?php
++
++namespace Drupal\smart_date_recur\Hook;
++
++use Drupal\Core\Extension\ModuleHandlerInterface;
++use Drupal\Core\Hook\Attribute\Hook;
++
++/**
++ * Requirement hooks of Smart Date Recur.
++ *
++ * Core 11.3 and later do not call the procedural hook_requirements() that has
++ * the #[LegacyRequirementsHook] attribute, so these methods call it.
++ */
++class SmartDateRecurRequirementsHooks {
++
++  /**
++   * Constructs a SmartDateRecurRequirementsHooks object.
++   *
++   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
++   *   The module handler.
++   */
++  public function __construct(
++    protected ModuleHandlerInterface $moduleHandler,
++  ) {}
++
++  /**
++   * Implements hook_runtime_requirements().
++   */
++  #[Hook('runtime_requirements')]
++  public function runtimeRequirements(): array {
++    return $this->legacyRequirements('runtime');
++  }
++
++  /**
++   * Implements hook_update_requirements().
++   */
++  #[Hook('update_requirements')]
++  public function updateRequirements(): array {
++    return $this->legacyRequirements('update');
++  }
++
++  /**
++   * Calls the procedural hook_requirements() of the module.
++   *
++   * @param string $phase
++   *   The phase.
++   *
++   * @return array
++   *   The requirements.
++   */
++  protected function legacyRequirements(string $phase): array {
++    $this->moduleHandler->loadInclude('smart_date_recur', 'install');
++    return smart_date_recur_requirements($phase);
++  }
++
++}
+diff --git a/modules/smart_date_recur/src/Install/Requirements.php b/modules/smart_date_recur/src/Install/Requirements.php
+new file mode 100644
+index 0000000..16875d2
+--- /dev/null
++++ b/modules/smart_date_recur/src/Install/Requirements.php
+@@ -0,0 +1,22 @@
++<?php
++
++namespace Drupal\smart_date_recur\Install;
++
++use Drupal\Core\Extension\InstallRequirementsInterface;
++
++/**
++ * Requirements of Smart Date Recur at install time.
++ */
++class Requirements implements InstallRequirementsInterface {
++
++  /**
++   * {@inheritdoc}
++   */
++  public static function getRequirements(): array {
++    // The interface is static, so the module handler cannot be injected.
++    // phpcs:ignore DrupalPractice.Objects.GlobalDrupal.GlobalDrupal
++    \Drupal::moduleHandler()->loadInclude('smart_date_recur', 'install');
++    return smart_date_recur_requirements('install');
++  }
++
++}

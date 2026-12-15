@@ -1,0 +1,26 @@
+diff --git a/image_widget_crop.info.yml b/image_widget_crop.info.yml
+index b21bed8..3be50a0 100644
+--- a/image_widget_crop.info.yml
++++ b/image_widget_crop.info.yml
+@@ -1,7 +1,7 @@
+ name: ImageWidgetCrop
+ type: module
+ description: Provides an interface for using the features of the Crop API.
+-core_version_requirement: ^9.5 || ^10 || ^11
++core_version_requirement: ^9.5 || ^10 || ^11 || ^12
+ package: Media
+ configure: image_widget_crop.crop_widget_settings
+ dependencies:
+diff --git a/modules/image_widget_crop_examples/image_widget_crop_examples.info.yml b/modules/image_widget_crop_examples/image_widget_crop_examples.info.yml
+index de137c8..b9f2fbf 100644
+--- a/modules/image_widget_crop_examples/image_widget_crop_examples.info.yml
++++ b/modules/image_widget_crop_examples/image_widget_crop_examples.info.yml
+@@ -1,7 +1,7 @@
+ name: ImageWidgetCrop examples
+ type: module
+ description: Provides an out of box example implementation of ImageWidgetCrop.
+-core_version_requirement: ^9.5 || ^10 || ^11
++core_version_requirement: ^9.5 || ^10 || ^11 || ^12
+ package: Examples
+ dependencies:
+   - drupal:node

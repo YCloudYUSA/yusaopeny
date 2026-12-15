@@ -1,0 +1,13 @@
+diff --git a/src/Controller/ListBase.php b/src/Controller/ListBase.php
+index 230cebc..8a932bc 100644
+--- a/src/Controller/ListBase.php
++++ b/src/Controller/ListBase.php
+@@ -60,7 +60,7 @@ abstract class ListBase implements ContainerInjectionInterface {
+       return $this->t('Core');
+     }
+     else {
+-      return $this->moduleHandler->getName($provider);
++      return \Drupal::service('extension.list.module')->getName($provider);
+     }
+   }
+ 

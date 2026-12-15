@@ -1,0 +1,58 @@
+diff --git a/metatag.install b/metatag.install
+index 3b1bd49..8e60cc8 100644
+--- a/metatag.install
++++ b/metatag.install
+@@ -8,10 +8,12 @@
+ use Drupal\Component\Utility\DeprecationHelper;
+ use Drupal\Core\Extension\Requirement\RequirementSeverity;
+ use Drupal\Core\StringTranslation\TranslatableMarkup;
++use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+ 
+ /**
+  * Implements hook_requirements().
+  */
++#[LegacyRequirementsHook]
+ function metatag_requirements($phase) {
+   $requirements = [];
+ 
+diff --git a/src/Hook/MetatagRequirementsHooks.php b/src/Hook/MetatagRequirementsHooks.php
+new file mode 100644
+index 0000000..a83a253
+--- /dev/null
++++ b/src/Hook/MetatagRequirementsHooks.php
+@@ -0,0 +1,35 @@
++<?php
++
++namespace Drupal\metatag\Hook;
++
++use Drupal\Core\Extension\ModuleHandlerInterface;
++use Drupal\Core\Hook\Attribute\Hook;
++
++/**
++ * Requirement hooks of the Metatag module.
++ *
++ * Core 11.3 and later do not call the procedural hook_requirements() that has
++ * the #[LegacyRequirementsHook] attribute, so this method calls it.
++ */
++class MetatagRequirementsHooks {
++
++  /**
++   * Constructs a MetatagRequirementsHooks object.
++   *
++   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
++   *   The module handler.
++   */
++  public function __construct(
++    protected ModuleHandlerInterface $moduleHandler,
++  ) {}
++
++  /**
++   * Implements hook_runtime_requirements().
++   */
++  #[Hook('runtime_requirements')]
++  public function runtimeRequirements(): array {
++    $this->moduleHandler->loadInclude('metatag', 'install');
++    return metatag_requirements('runtime');
++  }
++
++}

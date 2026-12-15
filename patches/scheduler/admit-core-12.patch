@@ -1,0 +1,26 @@
+diff --git a/scheduler.info.yml b/scheduler.info.yml
+index fba5261..f99f825 100644
+--- a/scheduler.info.yml
++++ b/scheduler.info.yml
+@@ -1,7 +1,7 @@
+ name: Scheduler
+ type: module
+ description: 'Publish and unpublish content and entities automatically on specified dates and times.'
+-core_version_requirement: ^10.2 || ^11
++core_version_requirement: ^10.2 || ^11 || ^12
+ php: 8.1
+ configure: scheduler.admin_form
+ dependencies:
+diff --git a/scheduler_rules_integration/scheduler_rules_integration.info.yml b/scheduler_rules_integration/scheduler_rules_integration.info.yml
+index ad6cb68..f8df264 100644
+--- a/scheduler_rules_integration/scheduler_rules_integration.info.yml
++++ b/scheduler_rules_integration/scheduler_rules_integration.info.yml
+@@ -1,7 +1,7 @@
+ name: Scheduler Rules Integration
+ type: module
+ description: 'Scheduler sub-module providing conditions, actions and events for use with the Rules module.'
+-core_version_requirement: ^9 || ^10 || ^11
++core_version_requirement: ^9 || ^10 || ^11 || ^12
+ dependencies:
+   - rules:rules
+   - scheduler:scheduler

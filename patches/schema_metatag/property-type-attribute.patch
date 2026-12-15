@@ -1,0 +1,73 @@
+diff --git a/src/Attribute/SchemaPropertyType.php b/src/Attribute/SchemaPropertyType.php
+new file mode 100644
+index 0000000..abac797
+--- /dev/null
++++ b/src/Attribute/SchemaPropertyType.php
+@@ -0,0 +1,47 @@
++<?php
++
++declare(strict_types=1);
++
++namespace Drupal\schema_metatag\Attribute;
++
++use Drupal\Component\Plugin\Attribute\Plugin;
++use Drupal\Core\StringTranslation\TranslatableMarkup;
++
++/**
++ * Defines a Schema property type attribute object.
++ *
++ * @see \Drupal\schema_metatag\Annotation\SchemaPropertyType
++ * @see \Drupal\schema_metatag\Plugin\schema_metatag\PropertyTypeManager
++ * @see plugin_api
++ */
++#[\Attribute(\Attribute::TARGET_CLASS)]
++class SchemaPropertyType extends Plugin {
++
++  /**
++   * Constructs a SchemaPropertyType attribute.
++   *
++   * @param string $id
++   *   The plugin ID.
++   * @param \Drupal\Core\StringTranslation\TranslatableMarkup $label
++   *   The label of the plugin.
++   * @param string|null $property_type
++   *   (optional) The type of Schema.org property being defined.
++   * @param array|null $sub_properties
++   *   (optional) A key/value array of sub-properties used in this property.
++   * @param array|null $tree_parent
++   *   (optional) An array of the top level Schema.org class(es) used by this
++   *   property type.
++   * @param int|null $tree_depth
++   *   (optional) The depth used for $tree_parent to create the desired array
++   *   of @type values.
++   */
++  public function __construct(
++    public readonly string $id,
++    public readonly TranslatableMarkup $label,
++    public readonly ?string $property_type = NULL,
++    public readonly ?array $sub_properties = NULL,
++    public readonly ?array $tree_parent = NULL,
++    public readonly ?int $tree_depth = NULL,
++  ) {}
++
++}
+diff --git a/src/Plugin/schema_metatag/PropertyTypeManager.php b/src/Plugin/schema_metatag/PropertyTypeManager.php
+index f8bd513..6b61b5c 100644
+--- a/src/Plugin/schema_metatag/PropertyTypeManager.php
++++ b/src/Plugin/schema_metatag/PropertyTypeManager.php
+@@ -5,6 +5,7 @@
+ use Drupal\Core\Cache\CacheBackendInterface;
+ use Drupal\Core\Extension\ModuleHandlerInterface;
+ use Drupal\Core\Plugin\DefaultPluginManager;
++use Drupal\schema_metatag\Attribute\SchemaPropertyType;
+ 
+ /**
+  * Provides the Property type plugin manager.
+@@ -32,6 +33,7 @@ public function __construct(
+       $namespaces,
+       $module_handler,
+       'Drupal\schema_metatag\Plugin\schema_metatag\PropertyTypeInterface',
++      SchemaPropertyType::class,
+       'Drupal\schema_metatag\Annotation\SchemaPropertyType');
+ 
+     $this->alterInfo('schema_metatag_property_type_plugins');

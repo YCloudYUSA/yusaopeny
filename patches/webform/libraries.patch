@@ -1,0 +1,72 @@
+diff --git a/composer.libraries.json b/composer.libraries.json
+index f4a463d14..ff3f2a0a2 100644
+--- a/composer.libraries.json
++++ b/composer.libraries.json
+@@ -179,13 +179,13 @@
+             "type": "package",
+             "package": {
+                 "name": "jquery/select2",
+-                "version": "4.0.13",
++                "version": "4.2.0",
+                 "type": "drupal-library",
+                 "extra": {
+                     "installer-name": "jquery.select2"
+                 },
+                 "dist": {
+-                    "url": "https://github.com/select2/select2/archive/refs/tags/4.0.13.zip",
++                    "url": "https://github.com/select2/select2/archive/refs/tags/4.2.0.zip",
+                     "type": "zip"
+                 },
+                 "license": "MIT"
+diff --git a/src/WebformLibrariesManager.php b/src/WebformLibrariesManager.php
+index 179ec8203..927efd159 100644
+--- a/src/WebformLibrariesManager.php
++++ b/src/WebformLibrariesManager.php
+@@ -443,8 +443,8 @@ class WebformLibrariesManager implements WebformLibrariesManagerInterface {
+       'description' => $this->t('Select2 gives you a customizable select box with support for searching and tagging.'),
+       'notes' => $this->t('Select2 is used to improve the user experience for select menus. Select2 is the recommended select menu enhancement library.'),
+       'homepage_url' => Url::fromUri('https://select2.github.io/'),
+-      'download_url' => Url::fromUri('https://github.com/select2/select2/archive/refs/tags/4.0.13.zip'),
+-      'version' => '4.0.13',
++      'download_url' => Url::fromUri('https://github.com/select2/select2/archive/refs/tags/4.2.0.zip'),
++      'version' => '4.2.0',
+       'module' => $this->moduleHandler->moduleExists('select2') ? 'select2' : '',
+       'license' => 'MIT',
+     ];
+diff --git a/webform.libraries.yml b/webform.libraries.yml
+index ea359a6ad..3f81842bd 100644
+--- a/webform.libraries.yml
++++ b/webform.libraries.yml
+@@ -691,6 +691,7 @@ webform.element.likert:
+       css/webform.element.likert.css: {}
+   dependencies:
+     - core/jquery
++    - core/drupal
+ 
+ webform.element.managed_file:
+   css:
+@@ -941,6 +942,7 @@ imce.input:
+   dependencies:
+     - imce/drupal.imce.input
+     - core/jquery
++    - core/drupal
+ 
+ 
+ # External libraries.
+@@ -1112,14 +1114,14 @@ libraries.jquery.rateit:
+ 
+ libraries.jquery.select2:
+   remote: https://select2.github.io/
+-  version: '4.0.13'
++  version: '4.2.0'
+   license:
+     name: MIT
+     url: http://opensource.org/licenses/mit-license.php
+     gpl-compatible: true
+   directory: jquery.select2
+   cdn:
+-    /libraries/jquery.select2/dist/: https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/
++    /libraries/jquery.select2/dist/: https://cdnjs.cloudflare.com/ajax/libs/select2/4.2.0/
+   css:
+     component:
+       /libraries/jquery.select2/dist/css/select2.min.css: { minified: true }

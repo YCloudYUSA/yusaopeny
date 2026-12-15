@@ -1,0 +1,13 @@
+diff --git a/layout_builder_blocks.info.yml b/layout_builder_blocks.info.yml
+index a09eb19..5223d93 100644
+--- a/layout_builder_blocks.info.yml
++++ b/layout_builder_blocks.info.yml
+@@ -1,7 +1,7 @@
+ name: 'Layout Builder Blocks'
+ description: 'Add UI styles support to blocks from Layout Builder module.'
+ type: module
+-core_version_requirement: ^9.3 || ^10 || ^11
++core_version_requirement: ^9.3 || ^10 || ^11 || ^12
+ configure: layout_builder_blocks.styles
+ package: 'Layout Builder'
+ dependencies:

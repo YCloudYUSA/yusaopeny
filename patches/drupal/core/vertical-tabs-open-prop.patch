@@ -1,0 +1,12 @@
+diff --git a/misc/vertical-tabs.js b/misc/vertical-tabs.js
+--- a/misc/vertical-tabs.js
++++ b/misc/vertical-tabs.js
+@@ -206,7 +206,7 @@
+         .forEach((hidden) => {
+           hidden.value = this.details.attr('id');
+         });
+-      this.details.attr('open', true);
++      this.details.prop('open', true);
+       this.item.addClass('is-selected');
+       // Mark the active tab for screen readers.
+       $('#active-vertical-tab').remove();

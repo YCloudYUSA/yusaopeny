@@ -1,0 +1,11 @@
+diff --git a/layout_builder_blocks.libraries.yml b/layout_builder_blocks.libraries.yml
+index 5e04ff0..09e0e4a 100644
+--- a/layout_builder_blocks.libraries.yml
++++ b/layout_builder_blocks.libraries.yml
+@@ -2,3 +2,6 @@
+ content_tab:
+   js:
+     js/content-tab-scripts.js: { }
++  dependencies:
++    - core/jquery
++    - core/drupal

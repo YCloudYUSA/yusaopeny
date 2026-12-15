@@ -1,0 +1,38 @@
+diff --git a/modules/layout_builder_restrictions_by_region/src/Form/AllowedBlocksForm.php b/modules/layout_builder_restrictions_by_region/src/Form/AllowedBlocksForm.php
+--- a/modules/layout_builder_restrictions_by_region/src/Form/AllowedBlocksForm.php
++++ b/modules/layout_builder_restrictions_by_region/src/Form/AllowedBlocksForm.php
+@@ -152,9 +152,14 @@
+     // Build data for current form.
+     $current_request = $this->requestStack->getCurrentRequest();
+     $entity_view_display_id = $current_request->query->get('entity_view_display_id');
+-    $display = $this->entityTypeManager
++    $display = $entity_view_display_id ? $this->entityTypeManager
+       ->getStorage('entity_view_display')
+-      ->load($entity_view_display_id);
++      ->load($entity_view_display_id) : NULL;
++    // The form is meant to be opened with a display in the query string; the
++    // address typed without it is answered by buildForm().
++    if (!$display) {
++      return;
++    }
+     $this->layoutPluginId = $current_request->query->get('layout_plugin');
+     $this->regionId = $current_request->query->get('region_id');
+     $this->allowedBlockCategories = $display->getThirdPartySetting('layout_builder_restrictions', 'allowed_block_categories', []);
+@@ -194,9 +199,15 @@
+     $entity_view_display_id = $current_request->query->get('entity_view_display_id');
+     $layout_plugin = $current_request->query->get('layout_plugin');
+     $region_id = $current_request->query->get('region_id');
+-    $display = $this->entityTypeManager
++    $display = $entity_view_display_id ? $this->entityTypeManager
+       ->getStorage('entity_view_display')
+-      ->load($entity_view_display_id);
++      ->load($entity_view_display_id) : NULL;
++    if (!$display || !$layout_plugin || !$region_id) {
++      $form['missing_context'] = [
++        '#markup' => $this->t('This form is opened from the Manage display page of a display that uses Layout Builder, which passes the display, layout and region in the address.'),
++      ];
++      return $form;
++    }
+     // Load tempstore data.
+     $tempstore = $this->privateTempStoreFactory;
+     $store = $tempstore->get('layout_builder_restrictions_by_region');

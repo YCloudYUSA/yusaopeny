@@ -1,0 +1,89 @@
+diff --git a/search_api_solr.install b/search_api_solr.install
+index 37dfa62..fd0bc48 100644
+--- a/search_api_solr.install
++++ b/search_api_solr.install
+@@ -20,6 +20,7 @@ use Drupal\search_api_solr\SearchApiSolrConflictingEntitiesException;
+ use Drupal\search_api_solr\SearchApiSolrException;
+ use Drupal\search_api_solr\Utility\Utility as SearchApiSolrUtility;
+ use Solarium\Client;
++use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+ 
+ /**
+  * Implements hook_requirements().
+@@ -28,6 +29,7 @@ use Solarium\Client;
+  * @throws \Drupal\Component\Plugin\Exception\PluginNotFoundException
+  * @throws \Drupal\search_api\SearchApiException
+  */
++#[LegacyRequirementsHook]
+ function search_api_solr_requirements($phase) {
+   $requirements = [];
+ 
+diff --git a/src/Hook/SearchApiSolrRequirementsHooks.php b/src/Hook/SearchApiSolrRequirementsHooks.php
+new file mode 100644
+index 0000000..d1a76d9
+--- /dev/null
++++ b/src/Hook/SearchApiSolrRequirementsHooks.php
+@@ -0,0 +1,35 @@
++<?php
++
++namespace Drupal\search_api_solr\Hook;
++
++use Drupal\Core\Extension\ModuleHandlerInterface;
++use Drupal\Core\Hook\Attribute\Hook;
++
++/**
++ * Requirement hooks of the Search API Solr module.
++ *
++ * Core 11.3 and later do not call the procedural hook_requirements() that has
++ * the #[LegacyRequirementsHook] attribute, so this method calls it.
++ */
++class SearchApiSolrRequirementsHooks {
++
++  /**
++   * Constructs a SearchApiSolrRequirementsHooks object.
++   *
++   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
++   *   The module handler.
++   */
++  public function __construct(
++    protected ModuleHandlerInterface $moduleHandler,
++  ) {}
++
++  /**
++   * Implements hook_runtime_requirements().
++   */
++  #[Hook('runtime_requirements')]
++  public function runtimeRequirements(): array {
++    $this->moduleHandler->loadInclude('search_api_solr', 'install');
++    return search_api_solr_requirements('runtime');
++  }
++
++}
+diff --git a/src/Install/Requirements.php b/src/Install/Requirements.php
+new file mode 100644
+index 0000000..f141f55
+--- /dev/null
++++ b/src/Install/Requirements.php
+@@ -0,0 +1,22 @@
++<?php
++
++namespace Drupal\search_api_solr\Install;
++
++use Drupal\Core\Extension\InstallRequirementsInterface;
++
++/**
++ * Requirements of the Search API Solr module at install time.
++ */
++class Requirements implements InstallRequirementsInterface {
++
++  /**
++   * {@inheritdoc}
++   */
++  public static function getRequirements(): array {
++    // The interface is static, so the module handler cannot be injected.
++    // phpcs:ignore DrupalPractice.Objects.GlobalDrupal.GlobalDrupal
++    \Drupal::moduleHandler()->loadInclude('search_api_solr', 'install');
++    return search_api_solr_requirements('install');
++  }
++
++}

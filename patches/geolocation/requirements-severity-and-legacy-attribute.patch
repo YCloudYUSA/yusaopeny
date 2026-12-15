@@ -1,0 +1,199 @@
+diff --git a/modules/geolocation_baidu/geolocation_baidu.install b/modules/geolocation_baidu/geolocation_baidu.install
+index 8144803..f47cb74 100644
+--- a/modules/geolocation_baidu/geolocation_baidu.install
++++ b/modules/geolocation_baidu/geolocation_baidu.install
+@@ -17,13 +17,13 @@ function geolocation_baidu_requirements(string $phase): array {
+       'title' => t('Geolocation - Baidu Maps Key'),
+       'value' => t('Baidu Maps ID & Code set'),
+       'description' => t('A Baidu Maps key is set in the <a href=":geolocation_baidu_settings_url">Geolocation settings</a>.', [':geolocation_baidu_settings_url' => Url::fromRoute('geolocation_baidu.settings')->toString()]),
+-      'severity' => REQUIREMENT_OK,
++      'severity' => (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::OK : REQUIREMENT_OK),
+     ];
+ 
+     if (empty(\Drupal::config('geolocation_baidu.settings')->get('key'))) {
+       $requirements['geolocation_baidu_api_key']['value'] = t('Baidu maps key missing');
+       $requirements['geolocation_baidu_api_key']['description'] = t('A Baidu maps key is missing in the <a href=":geolocation_baidu_settings_url">Geolocation settings</a>.', [':geolocation_baidu_settings_url' => Url::fromRoute('geolocation_baidu.settings')->toString()]);
+-      $requirements['geolocation_baidu_api_key']['severity'] = REQUIREMENT_WARNING;
++      $requirements['geolocation_baidu_api_key']['severity'] = (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::Warning : REQUIREMENT_WARNING);
+     }
+   }
+ 
+diff --git a/modules/geolocation_geocodio/geolocation_geocodio.install b/modules/geolocation_geocodio/geolocation_geocodio.install
+index 9ebc32c..169d02b 100644
+--- a/modules/geolocation_geocodio/geolocation_geocodio.install
++++ b/modules/geolocation_geocodio/geolocation_geocodio.install
+@@ -16,12 +16,12 @@ function geolocation_geocodio_requirements(string $phase): array {
+     'title' => t('Geolocation Geocodio - Composer dependency'),
+     'value' => t('Libraries installed'),
+     'description' => t('Use "composer require geocodio/geocodio-library-php" to install required library.'),
+-    'severity' => REQUIREMENT_OK,
++    'severity' => (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::OK : REQUIREMENT_OK),
+   ];
+ 
+   if (!class_exists('Geocodio\\Geocodio')) {
+     $requirements['geolocation_geocodio_composer']['value'] = t('Libraries not installed');
+-    $requirements['geolocation_geocodio_composer']['severity'] = REQUIREMENT_ERROR;
++    $requirements['geolocation_geocodio_composer']['severity'] = (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::Error : REQUIREMENT_ERROR);
+   }
+ 
+   if ($phase == 'runtime') {
+@@ -29,13 +29,13 @@ function geolocation_geocodio_requirements(string $phase): array {
+       'title' => t('Geolocation - Geocodio API Key'),
+       'value' => t('Geocodio API key set'),
+       'description' => t('A Geocodio API key is set in the <a href=":geolocation_geocodio_settings_url">Geolocation settings</a>.', [':geolocation_geocodio_settings_url' => Url::fromRoute('geolocation_geocodio.settings')->toString()]),
+-      'severity' => REQUIREMENT_OK,
++      'severity' => (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::OK : REQUIREMENT_OK),
+     ];
+ 
+     if (empty(\Drupal::config('geolocation_geocodio.settings')->get('api_key'))) {
+       $requirements['geolocation_geocodio_api_key']['value'] = t('Geocodio API key missing');
+       $requirements['geolocation_geocodio_api_key']['description'] = t('A Geocodio API key is missing in the <a href=":geolocation_geocodio_settings_url">Geolocation settings</a>.', [':geolocation_geocodio_settings_url' => Url::fromRoute('geolocation_geocodio.settings')->toString()]);
+-      $requirements['geolocation_geocodio_api_key']['severity'] = REQUIREMENT_WARNING;
++      $requirements['geolocation_geocodio_api_key']['severity'] = (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::Warning : REQUIREMENT_WARNING);
+     }
+   }
+ 
+diff --git a/modules/geolocation_geometry/geolocation_geometry.install b/modules/geolocation_geometry/geolocation_geometry.install
+index ac04619..e1f1e12 100644
+--- a/modules/geolocation_geometry/geolocation_geometry.install
++++ b/modules/geolocation_geometry/geolocation_geometry.install
+@@ -14,7 +14,7 @@ function geolocation_geometry_requirements(string $phase): array {
+     'title' => t('Geolocation Geometry - Database Compatibility'),
+     'value' => t('Database meets required spatial data capability.'),
+     'description' => t('Requires MySQL >= 8 or MariaDB >= 10.1.2 or PostgreSQL with PostGIS installed.'),
+-    'severity' => REQUIREMENT_OK,
++    'severity' => (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::OK : REQUIREMENT_OK),
+   ];
+ 
+   // Must be MySQL >= 5.7.6 or MariaDB >= 10.1.2.
+@@ -38,7 +38,7 @@ function geolocation_geometry_requirements(string $phase): array {
+   }
+ 
+   $requirements['geolocation_geometry_database_compatibility']['value'] = t('Database version %version does not meet required spatial data capability.', ['%version' => $connection->version()]);
+-  $requirements['geolocation_geometry_database_compatibility']['severity'] = REQUIREMENT_ERROR;
++  $requirements['geolocation_geometry_database_compatibility']['severity'] = (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::Error : REQUIREMENT_ERROR);
+ 
+   return $requirements;
+ }
+diff --git a/modules/geolocation_google_maps/geolocation_google_maps.install b/modules/geolocation_google_maps/geolocation_google_maps.install
+index 1c1fad7..9ffa742 100644
+--- a/modules/geolocation_google_maps/geolocation_google_maps.install
++++ b/modules/geolocation_google_maps/geolocation_google_maps.install
+@@ -6,10 +6,12 @@
+  */
+ 
+ use Drupal\Core\Url;
++use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+ 
+ /**
+  * Implements hook_requirements().
+  */
++#[LegacyRequirementsHook]
+ function geolocation_google_maps_requirements(string $phase): array {
+   $requirements = [];
+   if ($phase == 'runtime') {
+@@ -17,7 +19,7 @@ function geolocation_google_maps_requirements(string $phase): array {
+       'title' => t('Geolocation - Google Maps API Key'),
+       'value' => t('Google Maps API key set'),
+       'description' => t('A Google Maps API key or client ID is set in the <a href=":geolocation_google_maps_settings_url">Geolocation settings</a>, required to display any Google maps.', [':geolocation_google_maps_settings_url' => Url::fromRoute('geolocation_google_maps.settings')->toString()]),
+-      'severity' => REQUIREMENT_OK,
++      'severity' => (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::OK : REQUIREMENT_OK),
+     ];
+ 
+     if (
+@@ -26,12 +28,12 @@ function geolocation_google_maps_requirements(string $phase): array {
+     ) {
+       $requirements['geolocation_google_maps_api_key']['value'] = t('Google Maps API key or client ID missing');
+       $requirements['geolocation_google_maps_api_key']['description'] = t('A Google Maps API key or client ID required to display any Google maps is missing in the <a href=":geolocation_google_maps_settings_url">Geolocation settings</a>.', [':geolocation_google_maps_settings_url' => Url::fromRoute('geolocation_google_maps.settings')->toString()]);
+-      $requirements['geolocation_google_maps_api_key']['severity'] = REQUIREMENT_WARNING;
++      $requirements['geolocation_google_maps_api_key']['severity'] = (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::Warning : REQUIREMENT_WARNING);
+     }
+     elseif (\Drupal::config('geolocation_google_maps.settings')->get('google_map_api_key') === 'AIzaSyChy7jQvcJpTpIiupQhq4wacdVzdum3hvc') {
+       $requirements['geolocation_google_maps_api_key']['value'] = t('Google Maps API Demo key use');
+       $requirements['geolocation_google_maps_api_key']['description'] = t('Do not use the Geolocation Google Maps API Demo key in the <a href=":geolocation_google_maps_settings_url">Geolocation settings</a>.', [':geolocation_google_maps_settings_url' => Url::fromRoute('geolocation_google_maps.settings')->toString()]);
+-      $requirements['geolocation_google_maps_api_key']['severity'] = REQUIREMENT_ERROR;
++      $requirements['geolocation_google_maps_api_key']['severity'] = (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::Error : REQUIREMENT_ERROR);
+     }
+   }
+ 
+diff --git a/modules/geolocation_google_maps/src/Hook/GeolocationGoogleMapsRequirementsHooks.php b/modules/geolocation_google_maps/src/Hook/GeolocationGoogleMapsRequirementsHooks.php
+new file mode 100644
+index 0000000..3d7deec
+--- /dev/null
++++ b/modules/geolocation_google_maps/src/Hook/GeolocationGoogleMapsRequirementsHooks.php
+@@ -0,0 +1,35 @@
++<?php
++
++namespace Drupal\geolocation_google_maps\Hook;
++
++use Drupal\Core\Extension\ModuleHandlerInterface;
++use Drupal\Core\Hook\Attribute\Hook;
++
++/**
++ * Requirement hooks of Geolocation - Google Maps API.
++ *
++ * Core 11.3 and later do not call the procedural hook_requirements() that has
++ * the #[LegacyRequirementsHook] attribute, so this method calls it.
++ */
++class GeolocationGoogleMapsRequirementsHooks {
++
++  /**
++   * Constructs a GeolocationGoogleMapsRequirementsHooks object.
++   *
++   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
++   *   The module handler.
++   */
++  public function __construct(
++    protected ModuleHandlerInterface $moduleHandler,
++  ) {}
++
++  /**
++   * Implements hook_runtime_requirements().
++   */
++  #[Hook('runtime_requirements')]
++  public function runtimeRequirements(): array {
++    $this->moduleHandler->loadInclude('geolocation_google_maps', 'install');
++    return geolocation_google_maps_requirements('runtime');
++  }
++
++}
+diff --git a/modules/geolocation_here/geolocation_here.install b/modules/geolocation_here/geolocation_here.install
+index 67edbe2..c5da02b 100644
+--- a/modules/geolocation_here/geolocation_here.install
++++ b/modules/geolocation_here/geolocation_here.install
+@@ -19,13 +19,13 @@ function geolocation_here_requirements(string $phase): array {
+       'title' => t('Geolocation - HERE Maps Key'),
+       'value' => t('HERE Maps API key set'),
+       'description' => t('A HERE Maps API key is set in the <a href=":geolocation_here_settings_url">Geolocation settings</a>.', [':geolocation_here_settings_url' => Url::fromRoute('geolocation_here.settings')->toString()]),
+-      'severity' => REQUIREMENT_OK,
++      'severity' => (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::OK : REQUIREMENT_OK),
+     ];
+ 
+     if (empty(\Drupal::config('geolocation_here.settings')->get('api_key'))) {
+       $requirements['geolocation_here_api_key']['value'] = t('HERE Maps API key missing');
+       $requirements['geolocation_here_api_key']['description'] = t('A HERE Maps API key is missing in the <a href=":geolocation_here_settings_url">Geolocation settings</a>.', [':geolocation_here_settings_url' => Url::fromRoute('geolocation_here.settings')->toString()]);
+-      $requirements['geolocation_here_api_key']['severity'] = REQUIREMENT_WARNING;
++      $requirements['geolocation_here_api_key']['severity'] = (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::Warning : REQUIREMENT_WARNING);
+     }
+   }
+ 
+diff --git a/modules/geolocation_yandex/geolocation_yandex.install b/modules/geolocation_yandex/geolocation_yandex.install
+index 4ec5629..198c32e 100644
+--- a/modules/geolocation_yandex/geolocation_yandex.install
++++ b/modules/geolocation_yandex/geolocation_yandex.install
+@@ -17,13 +17,13 @@ function geolocation_yandex_requirements(string $phase): array {
+       'title' => t('Geolocation - Yandex Maps API Key'),
+       'value' => t('Yandex Maps API key set'),
+       'description' => t('A Yandex Maps API key is set in the <a href=":geolocation_yandex_settings_url">Geolocation settings</a>.', [':geolocation_yandex_settings_url' => Url::fromRoute('geolocation_yandex.settings')->toString()]),
+-      'severity' => REQUIREMENT_OK,
++      'severity' => (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::OK : REQUIREMENT_OK),
+     ];
+ 
+     if (empty(\Drupal::config('geolocation_yandex.settings')->get('api_key'))) {
+       $requirements['geolocation_yandex_api_key']['value'] = t('Yandex maps API key missing');
+       $requirements['geolocation_yandex_api_key']['description'] = t('A Yandex maps API key is missing in the <a href=":geolocation_yandex_settings_url">Geolocation settings</a>.', [':geolocation_yandex_settings_url' => Url::fromRoute('geolocation_yandex.settings')->toString()]);
+-      $requirements['geolocation_yandex_api_key']['severity'] = REQUIREMENT_WARNING;
++      $requirements['geolocation_yandex_api_key']['severity'] = (class_exists('\Drupal\Core\Extension\Requirement\RequirementSeverity') ? \Drupal\Core\Extension\Requirement\RequirementSeverity::Warning : REQUIREMENT_WARNING);
+     }
+   }
+ 

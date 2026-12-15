@@ -1,0 +1,11 @@
+--- a/views_data_export.info.yml
++++ b/views_data_export.info.yml
+@@ -2,7 +2,7 @@
+ type: module
+ description: 'Plugin to export views data into various file formats.'
+ package: 'Views'
+-core_version_requirement: ^9 || ^10 || ^11
++core_version_requirement: ^9 || ^10 || ^11 || ^12
+ dependencies:
+   - drupal:rest
+   - drupal:views

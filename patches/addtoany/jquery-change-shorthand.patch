@@ -1,0 +1,11 @@
+--- a/js/addtoany.admin.js
++++ b/js/addtoany.admin.js
+@@ -14,7 +14,7 @@
+       // Bring attention to large A2A icon option
+       // because the universal button will likely be changed to match the other icons
+       // (Drupal #states can't handle this)
+-      $('input[name="addtoany_buttons_size"]').change(function () {
++      $('input[name="addtoany_buttons_size"]').on('change', function () {
+ 
+         var icon_size = $(this).val();
+         var icon_size_int = parseInt(icon_size);

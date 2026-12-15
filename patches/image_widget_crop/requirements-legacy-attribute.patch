@@ -1,0 +1,61 @@
+diff --git a/image_widget_crop.install b/image_widget_crop.install
+index 208a1c6..b508ac2 100644
+--- a/image_widget_crop.install
++++ b/image_widget_crop.install
+@@ -6,6 +6,7 @@
+ 
+ use Drupal\Component\Utility\DeprecationHelper;
+ use Drupal\Core\Extension\Requirement\RequirementSeverity;
++use Drupal\Core\Hook\Attribute\LegacyRequirementsHook;
+ 
+ /**
+  * @file
+@@ -15,6 +16,7 @@ use Drupal\Core\Extension\Requirement\RequirementSeverity;
+ /**
+  * Implements hook_requirements().
+  */
++#[LegacyRequirementsHook]
+ function image_widget_crop_requirements($phase) {
+   $requirements = [];
+ 
+diff --git a/src/Hook/ImageWidgetCropRequirementsHooks.php b/src/Hook/ImageWidgetCropRequirementsHooks.php
+new file mode 100644
+index 0000000..505aa97
+--- /dev/null
++++ b/src/Hook/ImageWidgetCropRequirementsHooks.php
+@@ -0,0 +1,35 @@
++<?php
++
++namespace Drupal\image_widget_crop\Hook;
++
++use Drupal\Core\Extension\ModuleHandlerInterface;
++use Drupal\Core\Hook\Attribute\Hook;
++
++/**
++ * Requirement hooks of ImageWidgetCrop.
++ *
++ * Core 11.3 and later do not call the procedural hook_requirements() that has
++ * the #[LegacyRequirementsHook] attribute, so this method calls it.
++ */
++class ImageWidgetCropRequirementsHooks {
++
++  /**
++   * Constructs an ImageWidgetCropRequirementsHooks object.
++   *
++   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
++   *   The module handler.
++   */
++  public function __construct(
++    protected ModuleHandlerInterface $moduleHandler,
++  ) {}
++
++  /**
++   * Implements hook_runtime_requirements().
++   */
++  #[Hook('runtime_requirements')]
++  public function runtimeRequirements(): array {
++    $this->moduleHandler->loadInclude('image_widget_crop', 'install');
++    return image_widget_crop_requirements('runtime');
++  }
++
++}
