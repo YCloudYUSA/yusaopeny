@@ -297,10 +297,10 @@
         "Issue #2581223: Support for configuration entities": "https://www.drupal.org/files/issues/2025-08-04/rebasepatch_0.patch"
       },
       "drupal/ckeditor5_plugin_pack": {
-        "Issue #3645798: CKEditor 5 fails to load on Drupal 11.5, drupal_powered_by library has no dependency on core/ckeditor5": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2db964d4a3519bd8df1c39141fecb19bb25afa77/patches/ckeditor5_plugin_pack/3645798-drupal-powered-by-core-ckeditor5.patch"
+        "Issue #3645798: CKEditor 5 fails to load on Drupal 11.5, drupal_powered_by library has no dependency on core/ckeditor5": "https://git.drupalcode.org/project/ckeditor5_plugin_pack/-/commit/97c269fe433d4ac326da57e65bb069a26528bbea.diff"
       },
       "drupal/webform": {
-        "Issue #3640961: jQuery is not defined on Drupal 11.5, declare core/jquery, core/drupal and core/once on the libraries whose scripts use them": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2db964d4a3519bd8df1c39141fecb19bb25afa77/patches/webform/3640961-declare-core-library-dependencies.patch"
+        "Issue #3640961: jQuery is not defined on Drupal 11.5, declare core/jquery, core/drupal and core/once on the libraries whose scripts use them": "https://git.drupalcode.org/project/webform/-/commit/bbc78c5f84499614116181459c5a65b47911a703.diff"
       },
       "drupal/core": {
         "Issue #3492438: Reduce route rebuilds during module installation": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/3309e5fd35ba937196cb8e96e4082573eb22fdac/patches/core/3492438-route-rebuilds-during-module-install.diff"
