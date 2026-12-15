@@ -260,7 +260,7 @@
         "Register the change handler of the icon size radio buttons with .on('change', ...): the .change() shorthand is removed from jQuery 4 and only jQuery Migrate keeps it, which logs a warning on /admin/config/services/addtoany": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/addtoany/jquery-change-shorthand.patch"
       },
       "drupal/bootstrap_layout_builder": {
-        "Declare core/jquery, core/drupal and core/once for the library of the layout tab script, which uses jQuery, Drupal and once without declaring them, so the script is not output before them on core 12 (a console error on the Layout Builder form)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/bootstrap_layout_builder/library-dependencies.patch"
+        "Issue #3646666: Declare core/jquery, core/drupal and core/once for the library of the layout tab script, which uses jQuery, Drupal and once without declaring them, so the script is not output before them on core 12 (a console error on the Layout Builder form; merged into 3.x, not released yet)": "https://git.drupalcode.org/project/bootstrap_layout_builder/-/commit/0eec1bc5f4ecb59bf0e3670bb1d717cbbfe53ba2.diff"
       },
       "drupal/csv_serialization": {
         "Use RequirementSeverity::Error in csv_serialization_requirements() where core 12 no longer defines REQUIREMENT_ERROR (fatal when the League CSV library is missing)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/csv_serialization/requirement-severity-enum.patch"
@@ -301,7 +301,7 @@
         "Add the SchemaPropertyType attribute class and pass it to the plugin manager, so drush si does not stop with PropertyTypeManager only supports annotation-based discovery on core 12 (the plugin classes keep their annotations, which core 12 still reads while the annotation class is given)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/schema_metatag/property-type-attribute.patch"
       },
       "drupal/search_api": {
-        "#3209441 Excerpt fields are not rendered for anonymous users (merge request 178, applies on search_api 1.44.0; includes the fix of #3284807)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/search_api/3209441-search-excerpt-caching-mr178-1.44.0.patch"
+        "#3209441 Excerpt fields are not rendered for anonymous users (merge request 178, applies on search_api 1.44.0; includes the fix of #3284807)": "https://git.drupalcode.org/project/search_api/-/merge_requests/178.diff"
       },
       "drupal/search_api_solr": {
         "Mark search_api_solr_requirements() with #[LegacyRequirementsHook] and call it from runtime and install requirements classes, so drush en of any module does not stop with Class \"search_api_solr_requirements\" does not exist": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/search_api_solr/requirements-legacy-attribute.patch",
@@ -313,7 +313,7 @@
       },
       "drupal/smart_date": {
         "Pass the timezone list of SmartDateItem under the choices key of the AllowedValues constraint, which core 12 requires to be an associative array (Event validation threw InvalidArgumentException and the Event add form answered 500)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/smart_date/allowed-values-choices.patch",
-        "Mark smart_date_recur_requirements() with #[LegacyRequirementsHook] and call it from a runtime and update requirements hook class and an install requirements class, so drush en of any module does not stop with Class \"smart_date_recur_requirements\" does not exist": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/smart_date/requirements-legacy-attribute.patch"
+        "Issue #3635797: Replace Smart Date Recur's deprecated requirements hook (merge request 257), so drush en of any module does not stop with Class \"smart_date_recur_requirements\" does not exist": "https://git.drupalcode.org/project/smart_date/-/merge_requests/257.diff"
       },
       "drupal/svg_image": {
         "Call Config::save() without the trusted-data argument in svg_image_uninstall(), which saves with save(TRUE), which core 12 no longer takes": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/svg_image/save-without-trusted-data-arg.patch"
@@ -323,7 +323,7 @@
         "Replace FileSystemInterface::EXISTS_REPLACE and EXISTS_ERROR with the FileExists enum in the export display and the drush command, because core 12 no longer defines the constants": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/views_data_export/file-exists-enum.patch"
       },
       "drupal/webform": {
-        "Remove the languageManager property redeclared without a type in the entity storage, because since core 12.0.0-rc1 ConfigEntityStorage has a typed promoted property of that name and the class stops loading": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/webform/entity-storage-language-manager.patch",
+        "Issue #3635342: Remove the languageManager property redeclared without a type in the entity storage, because since core 12.0.0-rc1 ConfigEntityStorage has a typed promoted property of that name and the class stops loading (merge request 973)": "https://git.drupalcode.org/project/webform/-/merge_requests/973.diff",
         "Declare core/drupal for the likert and imce.input libraries, whose scripts use Drupal without declaring it, and take select2 4.2.0, which has no jQuery.isArray() call that jQuery 4 removed (jQuery Migrate 4 warns on the webform settings page)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/webform/libraries.patch",
         "Call .on('autocompleteselect', ...) and .trigger('keyup') instead of the bind() and keyup() shorthands that jQuery 4 deprecates (warnings on /admin/structure/webform)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/webform/jquery-bind-keyup.patch"
       }
