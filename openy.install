@@ -5,6 +5,8 @@
  * Install and uninstall functions for the Website Services installation profile.
  */
 
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+
 /**
  * Implements hook_install().
  *
@@ -1238,4 +1240,84 @@ function openy_update_11003(): string {
   require_once $profile_path . '/openy.profile';
   openy_optout_syncer_bundles_from_trash();
   return 'Syncer-owned bundles excluded from Trash where applicable.';
+}
+
+/**
+ * Replace form widgets whose plugin is missing.
+ *
+ * Core 11.5 re-saves every form display in
+ * text_post_update_update_form_display_dependencies(). Saving a display
+ * whose widget plugin is gone (for example entity_browser_entity_reference
+ * after entity_browser was disabled) throws and stops the whole updb, so the
+ * components are repaired here, before any post-update runs.
+ */
+function openy_update_11004(): string {
+  $changed = [];
+  $displays = EntityFormDisplay::loadMultiple();
+  foreach ($displays as $display) {
+    $replaced = _openy_update_11004_repair_display($display);
+    if ($replaced) {
+      $display->save();
+      $changed = array_merge($changed, $replaced);
+    }
+  }
+  if (!$changed) {
+    return 'No form display uses a missing widget plugin.';
+  }
+  $message = 'Replaced missing widget plugins: ' . implode('; ', $changed);
+  \Drupal::logger('openy')->notice($message);
+  return $message;
+}
+
+/**
+ * Repairs the components of one form display that use a missing widget.
+ *
+ * @param \Drupal\Core\Entity\Display\EntityFormDisplayInterface $display
+ *   The form display; changed in memory, not saved.
+ *
+ * @return string[]
+ *   One line per repaired component.
+ */
+function _openy_update_11004_repair_display($display): array {
+  $widget_manager = \Drupal::service('plugin.manager.field.widget');
+  $replaced = [];
+  foreach ($display->getComponents() as $field_name => $options) {
+    $type = $options['type'] ?? NULL;
+    if ($type === NULL || $widget_manager->hasDefinition($type)) {
+      continue;
+    }
+    $new_type = _openy_update_11004_widget_for($display, $field_name);
+    if ($new_type === NULL) {
+      $display->removeComponent($field_name);
+    }
+    else {
+      $display->setComponent($field_name, ['type' => $new_type, 'settings' => []] + $options);
+    }
+    $replaced[] = sprintf('%s.%s: %s -> %s', $display->id(), $field_name, $type, $new_type ?? 'removed');
+  }
+  return $replaced;
+}
+
+/**
+ * Chooses the widget that replaces a missing one.
+ *
+ * @return string|null
+ *   media_library_widget for a media reference, otherwise the default widget
+ *   of the field type; NULL when the field or a usable widget is missing.
+ */
+function _openy_update_11004_widget_for($display, string $field_name): ?string {
+  $definitions = \Drupal::service('entity_field.manager')
+    ->getFieldDefinitions($display->getTargetEntityTypeId(), $display->getTargetBundle());
+  if (!isset($definitions[$field_name])) {
+    return NULL;
+  }
+  $definition = $definitions[$field_name];
+  $widget_manager = \Drupal::service('plugin.manager.field.widget');
+  $is_media = $definition->getType() === 'entity_reference' && $definition->getSetting('target_type') === 'media';
+  if ($is_media && $widget_manager->hasDefinition('media_library_widget')) {
+    return 'media_library_widget';
+  }
+  $field_type = \Drupal::service('plugin.manager.field.field_type')->getDefinition($definition->getType());
+  $default = $field_type['default_widget'] ?? NULL;
+  return $default && $widget_manager->hasDefinition($default) ? $default : NULL;
 }
