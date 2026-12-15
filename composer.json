@@ -302,6 +302,18 @@
       "drupal/webform": {
         "Issue #3640961: jQuery is not defined on Drupal 11.5, declare core/jquery, core/drupal and core/once on the libraries whose scripts use them": "https://git.drupalcode.org/project/webform/-/commit/bbc78c5f84499614116181459c5a65b47911a703.diff"
       },
+      "drupal/bootstrap_styles": {
+        "Libraries still miss core/jquery, core/drupal and core/once on Drupal 11.5, follow-up of #3646170 committed to 2.0.x only": "https://git.drupalcode.org/project/bootstrap_styles/-/commit/49b68466d52173003973f6ff00ea09a8432d52a3.diff"
+      },
+      "drupal/layout_builder_blocks": {
+        "Issue #3646763: The content_tab library uses jQuery, Drupal and drupalSettings without declaring them": "https://www.drupal.org/files/issues/2026-12-14/layout_builder_blocks-library-dependencies.patch"
+      },
+      "open-y-subprojects/openy_custom": {
+        "Declare the core libraries atc_base needs on Drupal 11.5": "https://github.com/open-y-subprojects/openy_custom/commit/22be349536e40bed6c91402942dbb3e8647b911c.diff"
+      },
+      "open-y-subprojects/openy_features": {
+        "Declare the core libraries event_custom needs on Drupal 11.5": "https://github.com/open-y-subprojects/openy_features/commit/d34e18780235db4aedc7c9f5a34eb562a5ae153a.diff"
+      },
       "drupal/core": {
         "Issue #3492438: Reduce route rebuilds during module installation": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/3309e5fd35ba937196cb8e96e4082573eb22fdac/patches/core/3492438-route-rebuilds-during-module-install.diff"
       },
