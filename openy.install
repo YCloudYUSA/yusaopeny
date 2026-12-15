@@ -1243,49 +1243,6 @@ function openy_update_11003(): string {
 }
 
 /**
- * Install text_with_summary on sites that predate the core 12 split.
- *
- * Drupal 12 moved the text_with_summary field type, widget and formatter out
- * of the text module into the contributed module drupal/text_with_summary.
- * A database that predates the split has fields of that type but not the
- * module, and those fields stop working until it is installed. Core refuses to
- * run updates in that state; UpdateRequirementsHooks lifts the refusal while
- * this update is pending.
- */
-function openy_update_11004(): string {
-  if (\Drupal::moduleHandler()->moduleExists('text_with_summary')) {
-    return 'text_with_summary is already installed.';
-  }
-  if (!\Drupal::service('extension.list.module')->exists('text_with_summary')) {
-    return 'text_with_summary code is not present, skipped.';
-  }
-  if (!_openy_text_with_summary_storage_exists()) {
-    return 'No text_with_summary field storage, nothing to install.';
-  }
-  \Drupal::service('module_installer')->install(['text_with_summary']);
-  return 'Installed text_with_summary (core 12 split from text).';
-}
-
-/**
- * Checks for a field storage of the type text_with_summary.
- *
- * Reads the config storage: loading field storages of a type whose plugin is
- * missing fails.
- *
- * @return bool
- *   TRUE when such a field storage exists.
- */
-function _openy_text_with_summary_storage_exists(): bool {
-  $config_storage = \Drupal::service('config.storage');
-  foreach ($config_storage->listAll('field.storage.') as $name) {
-    if (($config_storage->read($name)['type'] ?? NULL) === 'text_with_summary') {
-      return TRUE;
-    }
-  }
-  return FALSE;
-}
-
-/**
  * Replace form widgets whose plugin is missing.
  *
  * Core 11.5 re-saves every form display in
@@ -1294,11 +1251,11 @@ function _openy_text_with_summary_storage_exists(): bool {
  * after entity_browser was disabled) throws and stops the whole updb, so the
  * components are repaired here, before any post-update runs.
  */
-function openy_update_11005(): string {
+function openy_update_11004(): string {
   $changed = [];
   $displays = EntityFormDisplay::loadMultiple();
   foreach ($displays as $display) {
-    $replaced = _openy_update_11005_repair_display($display);
+    $replaced = _openy_update_11004_repair_display($display);
     if ($replaced) {
       $display->save();
       $changed = array_merge($changed, $replaced);
@@ -1321,7 +1278,7 @@ function openy_update_11005(): string {
  * @return string[]
  *   One line per repaired component.
  */
-function _openy_update_11005_repair_display($display): array {
+function _openy_update_11004_repair_display($display): array {
   $widget_manager = \Drupal::service('plugin.manager.field.widget');
   $replaced = [];
   foreach ($display->getComponents() as $field_name => $options) {
@@ -1329,7 +1286,7 @@ function _openy_update_11005_repair_display($display): array {
     if ($type === NULL || $widget_manager->hasDefinition($type)) {
       continue;
     }
-    $new_type = _openy_update_11005_widget_for($display, $field_name);
+    $new_type = _openy_update_11004_widget_for($display, $field_name);
     if ($new_type === NULL) {
       $display->removeComponent($field_name);
     }
@@ -1348,7 +1305,7 @@ function _openy_update_11005_repair_display($display): array {
  *   media_library_widget for a media reference, otherwise the default widget
  *   of the field type; NULL when the field or a usable widget is missing.
  */
-function _openy_update_11005_widget_for($display, string $field_name): ?string {
+function _openy_update_11004_widget_for($display, string $field_name): ?string {
   $definitions = \Drupal::service('entity_field.manager')
     ->getFieldDefinitions($display->getTargetEntityTypeId(), $display->getTargetBundle());
   if (!isset($definitions[$field_name])) {
