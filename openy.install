@@ -94,12 +94,12 @@ function openy_update_dependencies() {
   // then blocks every update, so the ordering is declared only when
   // openy_media_video is installed.
   if (\Drupal::moduleHandler()->moduleExists('openy_media_video')) {
-    $dependencies['openy'][11004] = [
+    $dependencies['openy'][12001] = [
       'openy_media_video' => 10002,
     ];
   }
   $dependencies['openy_media_video'][10003] = [
-    'openy' => 11004,
+    'openy' => 12001,
   ];
 
   $dependencies['system'] = [
@@ -107,13 +107,13 @@ function openy_update_dependencies() {
       'openy' => 11001,
     ],
     12002 => [
-      'openy' => 11004,
+      'openy' => 12001,
     ],
   ];
 
   $dependencies['text'] = [
     11001 => [
-      'openy' => 11004,
+      'openy' => 12001,
     ],
   ];
 
@@ -1269,7 +1269,7 @@ function openy_update_11003(): string {
  * run updates in that state; UpdateRequirementsHooks lifts the refusal while
  * this update is pending.
  */
-function openy_update_11004(): string {
+function openy_update_12001(): string {
   if (\Drupal::moduleHandler()->moduleExists('text_with_summary')) {
     return 'text_with_summary is already installed.';
   }
@@ -1311,11 +1311,11 @@ function _openy_text_with_summary_storage_exists(): bool {
  * after entity_browser was disabled) throws and stops the whole updb, so the
  * components are repaired here, before any post-update runs.
  */
-function openy_update_11005(): string {
+function openy_update_11004(): string {
   $changed = [];
   $displays = EntityFormDisplay::loadMultiple();
   foreach ($displays as $display) {
-    $replaced = _openy_update_11005_repair_display($display);
+    $replaced = _openy_update_11004_repair_display($display);
     if ($replaced) {
       $display->save();
       $changed = array_merge($changed, $replaced);
@@ -1338,7 +1338,7 @@ function openy_update_11005(): string {
  * @return string[]
  *   One line per repaired component.
  */
-function _openy_update_11005_repair_display($display): array {
+function _openy_update_11004_repair_display($display): array {
   $widget_manager = \Drupal::service('plugin.manager.field.widget');
   $replaced = [];
   foreach ($display->getComponents() as $field_name => $options) {
@@ -1346,7 +1346,7 @@ function _openy_update_11005_repair_display($display): array {
     if ($type === NULL || $widget_manager->hasDefinition($type)) {
       continue;
     }
-    $new_type = _openy_update_11005_widget_for($display, $field_name);
+    $new_type = _openy_update_11004_widget_for($display, $field_name);
     if ($new_type === NULL) {
       $display->removeComponent($field_name);
     }
@@ -1365,7 +1365,7 @@ function _openy_update_11005_repair_display($display): array {
  *   media_library_widget for a media reference, otherwise the default widget
  *   of the field type; NULL when the field or a usable widget is missing.
  */
-function _openy_update_11005_widget_for($display, string $field_name): ?string {
+function _openy_update_11004_widget_for($display, string $field_name): ?string {
   $definitions = \Drupal::service('entity_field.manager')
     ->getFieldDefinitions($display->getTargetEntityTypeId(), $display->getTargetBundle());
   if (!isset($definitions[$field_name])) {
@@ -1391,7 +1391,7 @@ function _openy_update_11005_widget_for($display, string $field_name): ?string {
  * toolbar strips its permission from every role, so the holders are moved
  * here, before that.
  */
-function openy_update_12001(): string {
+function openy_update_12002(): string {
   if (!\Drupal::moduleHandler()->moduleExists('navigation')) {
     \Drupal::service('module_installer')->install(['navigation']);
   }
