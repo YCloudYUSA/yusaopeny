@@ -117,9 +117,9 @@
     "oomphinc/composer-installers-extender": "^1.1 || ^2.0.0",
     "open-y-subprojects/common_scss": "dev-main",
     "open-y-subprojects/openy_content_core": "^3.0",
-    "open-y-subprojects/openy_custom": "^3.2.0",
+    "open-y-subprojects/openy_custom": "^3.3.2",
     "open-y-subprojects/openy_daxko_gxp_syncer": "^1.2",
-    "open-y-subprojects/openy_features": "^5.2",
+    "open-y-subprojects/openy_features": "^5.4.1",
     "open-y-subprojects/openy_focal_point": "^2.1",
     "open-y-subprojects/openy_hours_formatter": "^2.0 || ^3.0.0",
     "open-y-subprojects/openy_map": "^6@beta || ^6.0.0",
@@ -301,6 +301,12 @@
       },
       "drupal/webform": {
         "Issue #3640961: jQuery is not defined on Drupal 11.5, declare core/jquery, core/drupal and core/once on the libraries whose scripts use them": "https://git.drupalcode.org/project/webform/-/commit/bbc78c5f84499614116181459c5a65b47911a703.diff"
+      },
+      "drupal/bootstrap_styles": {
+        "Libraries still miss core/jquery, core/drupal and core/once on Drupal 11.5, follow-up of #3646170 committed to 2.0.x only": "https://git.drupalcode.org/project/bootstrap_styles/-/commit/49b68466d52173003973f6ff00ea09a8432d52a3.diff"
+      },
+      "drupal/layout_builder_blocks": {
+        "Issue #3646763: The content_tab library uses jQuery, Drupal and drupalSettings without declaring them": "https://www.drupal.org/files/issues/2026-12-14/layout_builder_blocks-library-dependencies.patch"
       },
       "drupal/core": {
         "Issue #3492438: Reduce route rebuilds during module installation": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/3309e5fd35ba937196cb8e96e4082573eb22fdac/patches/core/3492438-route-rebuilds-during-module-install.diff"
