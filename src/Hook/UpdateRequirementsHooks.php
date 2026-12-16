@@ -15,7 +15,7 @@ class UpdateRequirementsHooks {
   /**
    * The update that installs the text_with_summary module.
    */
-  const TEXT_WITH_SUMMARY_UPDATE = 11004;
+  const TEXT_WITH_SUMMARY_UPDATE = 12001;
 
   public function __construct(
     protected ModuleHandlerInterface $moduleHandler,
