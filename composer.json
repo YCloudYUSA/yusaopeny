@@ -232,9 +232,6 @@
       ]
     },
     "patches": {
-      "drupal/ckeditor5_premium_features": {
-        "Issue #3630275: Replace Request::get() in the installer controller (merge request 55, 2.0.x, what 2.0.0-beta2 still lacks)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/ckeditor5_premium_features/3630275-replace-request-get-mr55-2.0.0-beta2.patch"
-      },
       "drupal/fontyourface": {
         "Issue #3630630: Font display hook runs after the provider submodules, so no font stylesheet is attached": "https://git.drupalcode.org/project/fontyourface/-/merge_requests/20.diff"
       },
