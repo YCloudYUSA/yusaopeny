@@ -232,6 +232,9 @@
       ]
     },
     "patches": {
+      "ycloudyusa/lb_claro": {
+        "Strip Claro CSS from Layout Builder pages when CSS is aggregated (YCloudYUSA/lb_claro#9)": "https://github.com/YCloudYUSA/lb_claro/commit/8860db6b45c5411665622e655c9a676bb0822c5b.patch"
+      },
       "drupal/fontyourface": {
         "Issue #3630630: Font display hook runs after the provider submodules, so no font stylesheet is attached": "https://git.drupalcode.org/project/fontyourface/-/merge_requests/20.diff"
       },
