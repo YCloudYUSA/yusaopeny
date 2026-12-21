@@ -33,13 +33,16 @@
 
 ## System Requirements
 
-- **Drupal**: 11.3.x
-- **PHP**: 8.3 or higher
-- **Composer**: 2.0 or higher
-- **Database**: MySQL 8.0+ or MariaDB 10.6+
-- **Web Server**: Apache 2.4+ or Nginx 1.18+
+This branch (`main`) is the Drupal 12 line. For Drupal 11, use the `11.5.x` branch and its README.
 
-For detailed server requirements, see the [YMCA Website Services server requirements](https://ds-docs.y.org/docs/development/server-requirements/).
+- **Drupal**: 12.0.x
+- **PHP**: 8.5 (recommended 8.5.13), compiled with argon2 support for password hashing
+- **PHP memory limit**: 64 MB minimum, 128 MB or 256 MB on production
+- **Composer**: 2.1 or higher
+- **Database**: MySQL 8.0+ or MariaDB 10.11+
+- **Web Server**: Apache 2.4.7+ (with `mod_rewrite` and `mod_headers`) or Nginx
+
+For detailed server requirements, see the [YMCA Website Services server requirements](https://ds-docs.y.org/docs/development/server-requirements/) and the [Drupal system requirements](https://www.drupal.org/docs/getting-started/system-requirements).
 
 ## Quick Start
 
@@ -51,7 +54,7 @@ composer create-project ycloudyusa/yusaopeny-project MY_PROJECT --no-interaction
 cd MY_PROJECT
 ```
 
-**Latest development version (Drupal 11):**
+**Latest development version (Drupal 12):**
 ```bash
 composer create-project ycloudyusa/yusaopeny-project:dev-main-development MY_PROJECT --no-interaction
 cd MY_PROJECT
