@@ -299,7 +299,8 @@
         "Issue #3645798: CKEditor 5 fails to load on Drupal 11.5, drupal_powered_by library has no dependency on core/ckeditor5": "https://git.drupalcode.org/project/ckeditor5_plugin_pack/-/commit/97c269fe433d4ac326da57e65bb069a26528bbea.diff"
       },
       "drupal/webform": {
-        "Issue #3640961: jQuery is not defined on Drupal 11.5, declare core/jquery, core/drupal and core/once on the libraries whose scripts use them": "https://git.drupalcode.org/project/webform/-/commit/bbc78c5f84499614116181459c5a65b47911a703.diff"
+        "Issue #3640961: jQuery is not defined on Drupal 11.5, declare core/jquery, core/drupal and core/once on the libraries whose scripts use them": "https://git.drupalcode.org/project/webform/-/commit/bbc78c5f84499614116181459c5a65b47911a703.diff",
+        "Issue #3645994: Do not pass NULL submission ID to entity cache when results are disabled (Drupal 11.5 TypeError on webforms with saving disabled)": "https://git.drupalcode.org/project/webform/-/commit/68328724d782067cb6114aa6e02a0da71f6902a0.diff"
       },
       "drupal/bootstrap_styles": {
         "Libraries still miss core/jquery, core/drupal and core/once on Drupal 11.5, follow-up of #3646170 committed to 2.0.x only": "https://git.drupalcode.org/project/bootstrap_styles/-/commit/49b68466d52173003973f6ff00ea09a8432d52a3.diff"
