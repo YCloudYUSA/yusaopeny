@@ -321,7 +321,8 @@
       "drupal/webform": {
         "Issue #3635342: Remove the languageManager property redeclared without a type in the entity storage, because since core 12.0.0-rc1 ConfigEntityStorage has a typed promoted property of that name and the class stops loading (merge request 973)": "https://git.drupalcode.org/project/webform/-/merge_requests/973.diff",
         "Declare core/drupal for the likert and imce.input libraries, whose scripts use Drupal without declaring it, and take select2 4.2.0, which has no jQuery.isArray() call that jQuery 4 removed (jQuery Migrate 4 warns on the webform settings page)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/webform/libraries.patch",
-        "Call .on('autocompleteselect', ...) and .trigger('keyup') instead of the bind() and keyup() shorthands that jQuery 4 deprecates (warnings on /admin/structure/webform)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/webform/jquery-bind-keyup.patch"
+        "Call .on('autocompleteselect', ...) and .trigger('keyup') instead of the bind() and keyup() shorthands that jQuery 4 deprecates (warnings on /admin/structure/webform)": "https://raw.githubusercontent.com/YCloudYUSA/yusaopeny/2705e70037bff28f8f317e937da208d904fec98e/patches/webform/jquery-bind-keyup.patch",
+        "Issue #3645994: Do not pass NULL submission ID to entity cache when results are disabled (Drupal 11.5 TypeError on webforms with saving disabled)": "https://git.drupalcode.org/project/webform/-/commit/68328724d782067cb6114aa6e02a0da71f6902a0.diff"
       }
     }
   },
